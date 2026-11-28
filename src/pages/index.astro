@@ -6,6 +6,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Icon from '../components/Icon.astro';
 import { profile } from '../data/profile';
 import devindaPortrait from '../assets/devinda-portrait.png';
+import synopsysPresentation from '../assets/synopsys-presentation.png';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
@@ -88,7 +89,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
               </p>
             </div>
           </div>
-          <div class="experience-row">
+          <div class="experience-row experience-row--with-media">
             <div class="experience-logo" aria-hidden="true">
               <img
                 src="/images/logos/synopsys.svg"
@@ -111,6 +112,20 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
                 behaviour, and profiled runtime and memory use.
               </p>
             </div>
+            <figure class="experience-media">
+              <Image
+                src={synopsysPresentation}
+                alt="Devinda presenting to a group, with the projected slide content blurred."
+                width={480}
+                widths={[240, 360, 480, 720, 960]}
+                sizes="(max-width: 540px) calc(100vw - 48px), (max-width: 1100px) 360px, 240px"
+                format="webp"
+                quality={85}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Presenting on chip power analysis.</figcaption>
+            </figure>
           </div>
           <div class="experience-row">
             <div class="experience-logo" aria-hidden="true">
