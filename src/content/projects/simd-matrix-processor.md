@@ -74,9 +74,9 @@ The tests include rectangular matrices, odd columns, very small values, overflow
 
 The gain depends on the workload. The two smallest fixed-point cases took slightly longer with SIMD. Packing, conversion, stores, and wide accumulation still contribute to the total cost. The [complete benchmark CSV](/data/assp/matrix-benchmarks.csv) includes all four matrix shapes and their numerical errors.
 
-## Review and scope
+## Testing and scope
 
-Codex assisted implementation, and Claude Code provided review. I checked the work through independent numerical references, executed tests, and target traces, keeping review comments separate from evidence of a successful run.
+I checked the work through independent numerical references, executed tests, and target traces.
 
 These results describe an architectural simulation with selected operation latencies. They do not establish an FPGA clock rate, silicon area, or measured power consumption. The next step would be implementing and verifying the operation hardware before drawing those conclusions.
 
