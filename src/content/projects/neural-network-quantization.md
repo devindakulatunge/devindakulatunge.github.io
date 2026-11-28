@@ -59,7 +59,7 @@ The requirement was a sample standard deviation of output error below 2.85. Seve
 
 ## Checking what the result actually means
 
-I checked the quantizer against the supplied reference and edge cases, audited clipping separately, and retained the generated data and parameters for repeatable comparisons.
+I checked the quantizer against the supplied reference and edge cases, measured accumulator clipping, and compared each precision setting with the floating-point output.
 
 Standard deviation does not include mean offset. The eight-bit case still has a mean error of about +0.9476, so passing the specified threshold does not mean the two outputs are identical. The study establishes a precision choice for this model; it does not measure hardware area, power, or application accuracy.
 

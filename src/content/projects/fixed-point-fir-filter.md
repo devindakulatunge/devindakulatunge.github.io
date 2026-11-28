@@ -70,6 +70,6 @@ I also tested how far the product register could be shortened under a chosen 0.5
 
 ## Evidence and limits
 
-I combined response measurements, explicit range bounds, and saved simulation records rather than relying on a single error figure. The scripts use MATLAB, Signal Processing Toolbox, and Fixed-Point Designer; the FIR simulation helpers were supplied by the course.
+I compared the frequency response, accumulator range, and rounding error across the selected formats. The study uses MATLAB, Signal Processing Toolbox, and Fixed-Point Designer, with FIR simulation functions supplied by the course.
 
 The [coefficient search](/data/dsp/fir-coefficient-search.csv), [output-precision sweep](/data/dsp/fir-output-precision.csv), and [product-register sweep](/data/dsp/fir-product-precision.csv) retain the numerical comparisons. The rounding results describe the recorded inputs and selected arithmetic settings.

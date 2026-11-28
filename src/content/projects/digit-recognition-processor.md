@@ -16,9 +16,9 @@ previewLabel: Original training results
 imageAlt: Original training and validation curves showing cross-entropy loss and accuracy, with the selected epoch marked.
 mediaCaption: Original training run · Loss and accuracy on the training and validation splits; the test set was reserved for final evaluation.
 tags: [C, Python, NumPy, TCE / OpenASIP, Neural networks, SIMD, Mixed precision, Linux]
-role: Network training and parameter export, C inference, integration with the existing processor model, independent numerical checks, and performance evaluation.
+role: Network training and parameter export, C inference, integration with the existing processor model, numerical checks, and performance evaluation.
 contribution: Trained the network, implemented and tested C inference, and compared four arithmetic profiles on the same processor model.
-progress: Host training, full-test evaluation, target-cohort checks, and simulator benchmarks are complete. A clean VM rebuild reproduced the recorded target results.
+progress: Network training, host and processor-simulator tests, and inference benchmarks are complete.
 context: Individual course project · Application Specific Signal Processors · University of Oulu
 ---
 
@@ -39,7 +39,7 @@ Each input is an 8 × 8 image represented by 64 pixel counts. The network has la
 
 I used the [UCI Optical Recognition of Handwritten Digits dataset](https://doi.org/10.24432/C50P49), which provides separate training and test files. From the training file, 3,446 images were used for optimisation and 377 for validation. The 1,797 test images were reserved for final evaluation.
 
-Training used Python and NumPy, with backpropagation and gradient checks. Validation loss selected the exported model. A separate retraining run, with no test file available, reproduced the same split and parameters.
+Training used Python and NumPy, with backpropagation and gradient checks. Validation loss selected the exported model.
 
 ## Keeping inference comparable
 
@@ -66,7 +66,7 @@ One integration probe found that the old byte-to-Float32 conversion path changed
 
 The target cohort contains ten predetermined images per digit, selected without checking predictions. Its 97% result describes that smaller cohort. Full-test-set accuracy was measured on the host.
 
-Arithmetic correctness is a separate question. All 400 target inferences matched independent expected values for 23,200 hidden-layer and output words. Guards, allocation failures, and unchanged output on failure were also checked. A clean VM extraction reproduced the target results and timed runs.
+I compared hidden-layer values and final scores as well as predicted labels. The tests also covered buffer limits, allocation failures, and keeping the caller’s output unchanged when a calculation failed.
 
 <figure class="project-evidence">
   <a href="/images/project-snapshots/digit-confusion.png" aria-label="Open the original project figure at full size">

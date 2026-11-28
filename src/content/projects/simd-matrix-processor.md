@@ -2,7 +2,7 @@
 title: SIMD Matrix Multiplication on a Custom Processor Model
 shortTitle: SIMD Matrix Multiplication
 description: Implementing fixed-point and Float16 matrix arithmetic in C, extending a TTA processor model with two-lane operations, and comparing numerical correctness with simulator cycle counts.
-cardDescription: A C matrix library and custom processor operations, comparing scalar and two-lane execution through independent numerical tests and recorded benchmarks.
+cardDescription: A C matrix library and custom processor operations, comparing scalar and two-lane execution for accuracy, precision, and simulator cost.
 category: Computer architecture
 status: Implemented · Simulator tested
 year: '2026'
@@ -16,9 +16,9 @@ previewLabel: Original benchmark plots
 imageAlt: Original benchmark plot comparing scalar and two-lane SIMD simulator cycles for Float16 and fixed-point multiplication across four matrix shapes.
 mediaCaption: Original project benchmark figure · Full matrix-call cycles from the architectural simulator, on a logarithmic scale.
 tags: [C, C++, Python, TCE / OpenASIP, SIMD, Fixed point, Float16, Linux]
-role: Numerical design, C matrix kernels, C++ processor-operation models, independent reference tests, and benchmark analysis.
+role: Numerical design, C matrix kernels, C++ processor-operation models, arithmetic checks, and benchmark analysis.
 contribution: Developed the numerical kernels, two-lane processor operations, and tests comparing correctness, precision, and execution cost.
-progress: Scalar and SIMD implementations are complete, with recorded host tests, target simulations, and a clean rebuild.
+progress: Scalar and SIMD implementations are complete and tested on the host and processor simulator.
 context: Individual course project · Application Specific Signal Processors · University of Oulu
 ---
 
@@ -53,9 +53,9 @@ Early probes found that the installed half-conversion path failed on 2,046 nonze
 
 ## Checking the result before comparing speed
 
-Independent Python references check the numerical policies separately from the C implementation. The recorded host suite includes 2,046 matrix API comparisons. Target evidence covers 246 matrix calls across 41 cases, 24 guard checks, and packed-operation counts checked against the expected work.
+Before comparing speed, I checked the calculated outputs, error handling, and number of packed operations against the expected work.
 
-The tests include rectangular matrices, odd columns, very small values, overflow, overlapping buffers, and allocation failures. Scalar and SIMD results match bit for bit within each format on the tested cases. A clean extraction also reproduced the target outputs and cycle counts.
+The tests include rectangular matrices, odd columns, very small values, overflow, overlapping buffers, and allocation failures. Scalar and SIMD results match bit for bit within each format on those cases.
 
 ## What the measurements showed
 
@@ -79,9 +79,7 @@ The tests include rectangular matrices, odd columns, very small values, overflow
 
 The gain depends on the workload. The two smallest fixed-point cases took slightly longer with SIMD. Packing, conversion, stores, and wide accumulation still contribute to the total cost. The [complete benchmark CSV](/data/assp/matrix-benchmarks.csv) includes all four matrix shapes and their numerical errors.
 
-## Testing and scope
-
-I checked the work through independent numerical references, executed tests, and target traces.
+## Scope and next steps
 
 These results describe an architectural simulation with selected operation latencies. They do not establish an FPGA clock rate, silicon area, or measured power consumption. The next step would be implementing and verifying the operation hardware before drawing those conclusions.
 
