@@ -1,0 +1,7 @@
+Metric,Value,Unit,Scope
+Single-rate MAC count,54720000,MAC/s,Calculated; excludes symmetry savings
+Multirate MAC count,2140000,MAC/s,Calculated; excludes scaling and control overhead
+MAC count reduction,96.0891812865497,percent,Calculated operation count
+Harmonic-bound passband ripple,0.14399364043769342,dB,Numerical response including exact band edge
+Harmonic-bound stopband attenuation,74.39565980737413,dB,Numerical response including exact band edge
+CIC register width,20,bits,Eight fractional bits; gain unnormalised

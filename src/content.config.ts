@@ -14,7 +14,13 @@ const projects = defineCollection({
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/)
       .optional(),
-    category: z.enum(['Robotics', 'Embedded systems', 'Computer architecture', 'Digital design']),
+    category: z.enum([
+      'Robotics',
+      'Embedded systems',
+      'Computer architecture',
+      'Signal processing',
+      'Digital design',
+    ]),
     status: z.string(),
     year: z.string(),
     order: z.number(),

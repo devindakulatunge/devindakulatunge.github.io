@@ -5,7 +5,7 @@ description: Digital design coursework exploring simulation, timing constraints,
 category: Digital design
 status: Coursework
 year: '2026'
-order: 5
+order: 9
 image: /images/digital-verification.svg
 imageAlt: Illustrative digital waveform with clock, RTL, and gate level signals beside a simplified logic diagram.
 tags: [RTL simulation, Timing analysis, Gate level simulation, Verification]

@@ -1,0 +1,4 @@
+Input_level,Output_samples,Steady_output,Max_abs_error,Integrator_wrap_events
+1,125,1024,0,387
+1.99609375,125,2044,0,417
+-2,125,-2048,0,446
