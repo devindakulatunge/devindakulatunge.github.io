@@ -983,6 +983,98 @@ ul {
 .early-physics-gallery {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.research-priorities,
+.monitoring-states {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+.research-priorities > div,
+.monitoring-states > div {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.research-priorities span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--red);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.research-priorities strong,
+.monitoring-states span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.research-priorities p,
+.monitoring-states p,
+.monitoring-behaviour figcaption {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.monitoring-behaviour {
+  margin: 25px 0;
+}
+.monitoring-states {
+  margin-bottom: 12px;
+}
+.monitoring-states > div:last-child {
+  border-color: #74423f;
+}
+.research-table-wrap {
+  margin: 25px 0;
+}
+.research-evaluation {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.research-evaluation caption {
+  text-align: left;
+  margin-bottom: 12px;
+  color: var(--red);
+  font-size: 12px;
+}
+.research-evaluation th,
+.research-evaluation td {
+  padding: 13px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.research-evaluation th {
+  color: var(--white);
+  font-weight: 500;
+}
+.research-evaluation th:first-child {
+  width: 40%;
+}
+.research-evaluation thead {
+  background: var(--surface);
+}
+.prose .research-limitation {
+  margin-top: 26px;
+  padding: 17px 20px;
+  border-left: 2px solid var(--red);
+  background: var(--surface);
+  color: var(--white);
+  font-size: 13px;
+}
+@media (max-width: 720px) {
+  .research-priorities,
+  .monitoring-states {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 600px) {
   .project-updated {
     width: 100%;

@@ -21,6 +21,7 @@ const projects = defineCollection({
     image: z.string(),
     imageAlt: z.string(),
     tags: z.array(z.string()),
+    technologyLabel: z.string().optional(),
     inProgressTags: z.array(z.string()).optional(),
     role: z.string(),
     contribution: z.string(),
