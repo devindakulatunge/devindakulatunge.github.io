@@ -35,12 +35,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <section class="about-section" id="about" aria-labelledby="about-title">
     <div class="container about-grid">
       <div class="about-heading">
-        <p class="eyebrow">02 / About me</p>
-        <h2 id="about-title">
-          Hi, I’m Devinda.
-          <br />
-          <span>I like figuring things out.</span>
-        </h2>
+        <p class="eyebrow">02 / Background</p>
+        <h2 id="about-title">About</h2>
         <p class="about-location">
           <span class="location-dot"></span>Based in {profile.location}
         </p>
@@ -63,18 +59,13 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       </div>
       <div class="about-content">
         <p class="about-lead">
-          I’m an electrical engineer interested in how hardware and software work together to solve
-          practical problems.
+          I’m an electrical engineer with experience in chip power analysis and software
+          architecture.
         </p>
         <p>
-          After studying at the University of Nottingham, I worked at Synopsys Inc on SoC power
-          analysis with PrimePower. I’m now pursuing an MSc in Computer Science and Engineering at
-          the University of Oulu, specializing in Computer Engineering.
-        </p>
-        <p>
-          My current projects take that interest into robot simulation and embedded sensing. I’m
-          drawn to the connections between components: how a physical model affects a sensor, how
-          signal quality affects a decision, and what a test actually proves.
+          Previously at Synopsys Inc, I’m now pursuing a master’s at the University of Oulu,
+          specialising in Computer Engineering. My current projects cover robotics simulation and
+          embedded sensing.
         </p>
         <div class="experience-list">
           <div class="experience-row">
@@ -116,11 +107,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
                 <span>PrimePower</span>
               </p>
               <p>
-                My work covered dynamic, leakage, and short-circuit power analysis, from individual
-                cells to design partitions. I investigated switching activity propagation and Q/QN
-                output polarity in flip-flops and multi-bit flip-flops, checking that inferred
-                activity matched the logic. I also profiled runtime and memory use, and used
-                waveforms and Python scripts to investigate power discrepancies.
+                I analysed chip power use, investigated activity propagation and flip-flop
+                behaviour, and profiled runtime and memory use.
               </p>
             </div>
           </div>
@@ -139,8 +127,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
               <h3>University of Nottingham</h3>
               <p>BEng, Electrical and Electronic Engineering</p>
               <p>
-                I completed a CMOS physical layout project in a VLSI module taught by Prof. T.
-                Nandha Kumar. The module also covered semiconductor fabrication processes, including
+                CMOS physical layout project and semiconductor fabrication coursework, including
                 etching.
               </p>
             </div>
