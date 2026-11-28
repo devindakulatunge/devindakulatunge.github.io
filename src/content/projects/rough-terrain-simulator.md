@@ -1,6 +1,6 @@
 ---
-title: 'RobotSim: High Fidelity Outdoor Robotics Simulator'
-shortTitle: 'RobotSim: outdoor robotics simulator'
+title: High Fidelity Rough Terrain Outdoor Robotic Simulator
+shortTitle: High Fidelity Rough Terrain Outdoor Robotic Simulator
 formalTitle: High Fidelity Rough Terrain Outdoor Robotic Simulator
 description: Building a physics driven platform for repeatable robot experiments on rough terrain, soft ground, and snow, using a native C++ framework, Project Chrono, and Unreal Engine.
 cardDescription: A native robotics simulation platform combining physics, realistic environments, and independent sensor rendering for rough terrain robotics.
@@ -29,7 +29,7 @@ An outdoor robot meets surfaces that change under its wheels. On soft ground or 
 
 Our goal is a high fidelity environment for repeatable outdoor robot experiments, where physical motion and sensor output describe the same world. High fidelity is the design objective; calibration and validation are still part of the work.
 
-RobotSim is a University of Oulu group project. I designed the architecture and work on the framework that connects the physics, environment, visualization, and user interfaces.
+This is a University of Oulu group project. I designed the architecture and work on the framework that connects the physics, environment, visualization, and user interfaces.
 
 ## The architecture I designed
 
