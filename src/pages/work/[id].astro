@@ -50,8 +50,25 @@ const next = projects[(projects.findIndex((item) => item.id === project.id) + 1)
       </div>
     </dl>
     <figure class="project-banner">
-      <img src={data.image} alt={data.imageAlt} width="900" height="620" />
-      <figcaption>Architecture illustration · {data.context}</figcaption>
+      {data.demoVideo ? (
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster={data.image}
+          width="1280"
+          height="720"
+          aria-label={`${data.title}: silent prototype demonstration`}
+        >
+          <source src={data.demoVideo} type="video/mp4" />
+          <a href={data.demoVideo}>Download the prototype demonstration</a>
+        </video>
+      ) : (
+        <img src={data.image} alt={data.imageAlt} width="900" height="620" />
+      )}
+      <figcaption>
+        {data.mediaCaption || `Architecture illustration · ${data.context}`}
+      </figcaption>
     </figure>
     <div class="project-body">
       <aside class="project-facts">

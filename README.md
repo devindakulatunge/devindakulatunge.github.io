@@ -109,7 +109,7 @@ The About section uses locally bundled organisation logos from their official so
 
 These marks identify the organisations in the education and employment history. They remain the property of their respective owners.
 
-The project writeups describe ongoing work and coursework. No benchmark or clinical validation results are invented. The SVG project illustrations are architecture concepts, not photographs, simulator screenshots, or measured waveform captures.
+The project writeups describe ongoing work and coursework. The robotics project includes an actual prototype screenshot and a recorded demonstration from the November updates. The other SVG project illustrations are architecture concepts, not photographs or measured waveform captures.
 
 The initial profile uses the supplied university email. Update `src/data/profile.ts` if you prefer another public contact address. There is no inactive résumé button; add a link once you have supplied the PDF you want to share.
 

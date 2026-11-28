@@ -21,6 +21,8 @@ const projects = defineCollection({
     context: z.string(),
     repository: z.string().url().optional(),
     video: z.string().optional(),
+    demoVideo: z.string().optional(),
+    mediaCaption: z.string().optional(),
   }),
 });
 

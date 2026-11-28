@@ -1,44 +1,34 @@
 ---
-title: Rough Terrain Robotics Simulator
-shortTitle: Rough terrain robotics simulator
-description: A modular outdoor robotics simulator connecting physics, sensing, control, and data recording.
+title: 'RobotSim: Rough Terrain Simulator'
+shortTitle: 'RobotSim: rough terrain simulator'
+description: A University of Oulu group project combining Project Chrono physics, Unreal Engine visualization, and Python control for outdoor robot simulation.
 category: Robotics
-status: In development
+status: Working prototype
 year: '2026'
 order: 1
-image: /images/robotics-simulator.svg
-imageAlt: Conceptual illustration of a wheeled robot above a wireframe terrain, with physics, sensing, and control layers.
-tags: [C++, Python, Project Chrono, ZeroMQ, ROS 2]
-role: Core framework, physics integration, environment, visualization, Python API, and CLI.
-contribution: Core framework, physics, Python API, and CLI.
-progress: Core and server built and exercised with simulation stepping and pose streaming. Integration is ongoing.
-context: Team project · University of Oulu
+image: /images/robotsim-prototype.jpg
+imageAlt: RobotSim prototype showing a wheeled test robot, terrain and obstacles in Unreal Engine, with the robot camera view at the top right.
+demoVideo: /videos/robotsim-demo.mp4
+mediaCaption: 'Prototype demonstration: robot motion, camera output, and contact inspection on rigid ground. November 2026.'
+tags: [C++, Python, Project Chrono, Unreal Engine, ZeroMQ, CMake]
+role: Architecture design; core simulation, physics integration, environment import, Unreal visualization, Python API, and CLI.
+contribution: Designed the architecture and developed the simulation core, physics integration, visualization, and control interfaces.
+progress: Rigid ground prototype demonstrated with robot motion, camera output, contact inspection, and reset. Team integration is ongoing.
+context: Group project · University of Oulu
 ---
 
-## The problem
+## The project
 
-Testing an outdoor robot involves more than making a model move. The physics, sensor outputs, commands, and recorded data need to describe the same world. Our project is building a modular framework for those pieces to work together.
-
-## How the system fits together
-
-Project Chrono is the authoritative physics engine. The surrounding framework connects the robot and terrain models, sensing, communication, control, and recording. A Python interface and command line tools make experiments repeatable without depending on a graphical interface.
-
-The architecture keeps the physics world separate from the human facing visualization. This matters because a visual effect in a renderer does not automatically become part of the robot’s sensor data.
+RobotSim is a modular simulator for testing outdoor robots across terrain and obstacles. Built as a group project at the University of Oulu, it connects physical motion, camera output, and control within one simulation.
 
 ## My contribution
 
-I work on the core framework, physics integration, environment, visualization, Python API, and command line interface. My teammates work on the robot model, sensors, communication, recording, controls, graphical interface, and testing.
+I designed the system architecture and worked on the core simulation framework, Chrono physics integration, terrain and environment import, Unreal Engine visualization, Python API, and command line interface.
 
-The core and server have been built and exercised with stepping and pose streaming. The communication layer uses ZeroMQ, with separate request and publication paths.
+The core controls simulation time, Chrono handles motion and contact, and Unreal renders completed simulation states. This keeps the view and robot camera tied to the same physical run while allowing experiments to be controlled through Python or the CLI.
 
-## What we are working toward
+## Demonstrated so far
 
-- Moving a robot between waypoints and supporting manual control.
-- Bringing STL geometry into the environment.
-- Connecting sensor outputs and recording experiment data.
-- Keeping component boundaries clear so individual parts can be replaced.
-- Handling collisions and stopping behavior.
+The recorded prototype shows robot motion and turning, obstacle scenes, robot camera output, and live contact inspection on rigid ground. The command interface also exercises pause, stepping, and reset.
 
-## Current stage
-
-This is ongoing university project work. The emphasis is on the framework, integration, and repeatable experiments. The architecture illustration above is a system concept, not a screenshot or a benchmark result.
+As of 20 November 2026, final robot and team component integration remain in progress. Deformable soil support is still experimental.

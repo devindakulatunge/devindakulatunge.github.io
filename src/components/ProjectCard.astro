@@ -11,7 +11,7 @@ const { data, id } = project;
 
 <article class="project-card">
   <a class="project-image-link" href={`/work/${id}/`} aria-label={`Read about ${data.title}`}>
-    <div class="project-image">
+    <div class:list={['project-image', { 'project-image--demo': Boolean(data.demoVideo) }]}>
       {data.video ? (
         <video
           src={data.video}
