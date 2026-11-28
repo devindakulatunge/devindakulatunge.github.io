@@ -5,7 +5,6 @@ import '../styles/global.css';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import { profile } from '../data/profile';
-import devindaPortrait from '../assets/devinda-portrait.png';
 import tinkererWave from '../assets/tinkerer-wave.webp';
 
 interface Props {
@@ -45,19 +44,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="Devinda Kulatunge, home">
-          <Image
-            class="brand-character"
-            src={devindaPortrait}
-            alt=""
-            width={64}
-            height={64}
-            widths={[48, 64, 96, 128]}
-            sizes="(max-width: 540px) 48px, 64px"
-            format="webp"
-            quality={90}
-            loading="eager"
-            decoding="async"
-          />
           <span class="brand-copy">
             <span class="brand-name">{profile.name}</span>
             <span class="brand-focus brand-roles">

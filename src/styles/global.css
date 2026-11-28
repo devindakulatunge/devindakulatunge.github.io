@@ -125,12 +125,6 @@ ul {
   gap: 12px;
   min-width: 0;
 }
-.brand-character {
-  flex-shrink: 0;
-  width: 4rem;
-  height: 4rem;
-  object-fit: contain;
-}
 .brand-copy {
   min-width: 0;
 }
@@ -1255,10 +1249,6 @@ ul {
   }
   .brand {
     gap: 12px;
-  }
-  .brand-character {
-    width: 3rem;
-    height: 3rem;
   }
   .brand-name {
     font-size: 18px;
