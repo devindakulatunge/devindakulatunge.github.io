@@ -8,6 +8,12 @@ const projects = defineCollection({
     title: z.string(),
     shortTitle: z.string(),
     description: z.string(),
+    cardDescription: z.string().optional(),
+    formalTitle: z.string().optional(),
+    updated: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
     category: z.enum(['Robotics', 'Embedded systems', 'Digital design']),
     status: z.string(),
     year: z.string(),
@@ -15,6 +21,7 @@ const projects = defineCollection({
     image: z.string(),
     imageAlt: z.string(),
     tags: z.array(z.string()),
+    inProgressTags: z.array(z.string()).optional(),
     role: z.string(),
     contribution: z.string(),
     progress: z.string(),
@@ -23,6 +30,7 @@ const projects = defineCollection({
     video: z.string().optional(),
     demoVideo: z.string().optional(),
     mediaCaption: z.string().optional(),
+    previewLabel: z.string().optional(),
   }),
 });
 

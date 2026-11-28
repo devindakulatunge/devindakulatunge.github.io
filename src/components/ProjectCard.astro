@@ -7,10 +7,22 @@ interface Props {
 }
 const { project, index } = Astro.props;
 const { data, id } = project;
+const updatedLabel = data.updated
+  ? new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(`${data.updated}T00:00:00Z`))
+  : undefined;
 ---
 
 <article class="project-card">
-  <a class="project-image-link" href={`/work/${id}/`} aria-label={`Read about ${data.title}`}>
+  <a
+    class="project-image-link"
+    href={`/work/${id}/`}
+    aria-label={`Read about ${data.title}${data.previewLabel ? `. ${data.previewLabel}` : ''}`}
+  >
     <div class:list={['project-image', { 'project-image--demo': Boolean(data.demoVideo) }]}>
       {data.video ? (
         <video
@@ -37,6 +49,7 @@ const { data, id } = project;
       )}
       <span class="project-number">0{index + 1}</span>
       <span class="project-stage">{data.status}</span>
+      {data.previewLabel && <span class="project-preview-label">{data.previewLabel}</span>}
       <span class="image-link-icon">
         <Icon name="external" size={23} />
       </span>
@@ -44,12 +57,16 @@ const { data, id } = project;
   </a>
   <div class="project-meta">
     <span>{data.category}</span>
-    <span>{data.year}</span>
+    {data.updated ? (
+      <time datetime={data.updated}>Updated {updatedLabel}</time>
+    ) : (
+      <span>{data.year}</span>
+    )}
   </div>
   <h2>
     <a href={`/work/${id}/`}>{data.shortTitle}</a>
   </h2>
-  <p class="project-description">{data.description}</p>
+  <p class="project-description">{data.cardDescription || data.description}</p>
   <p class="project-contribution">
     <span>My contribution</span>
     {data.contribution}

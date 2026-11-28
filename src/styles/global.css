@@ -323,6 +323,17 @@ ul {
 .project-image--demo video {
   object-fit: contain;
 }
+.project-preview-label {
+  position: absolute;
+  left: 15px;
+  bottom: 16px;
+  padding: 5px 7px;
+  background: rgb(9 9 11 / 90%);
+  color: #d7d5dc;
+  font-size: 9px;
+  line-height: 1.5;
+  pointer-events: none;
+}
 .project-number {
   position: absolute;
   left: 17px;
@@ -718,11 +729,18 @@ ul {
 }
 .project-status {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 9px;
   font-size: 10px;
   color: #c3c1c9;
   margin-top: 23px;
+}
+.project-updated {
+  margin-left: 4px;
+  padding-left: 13px;
+  border-left: 1px solid #55535c;
+  color: var(--muted);
 }
 .project-overview {
   display: grid;
@@ -845,13 +863,14 @@ ul {
   border: 1px solid var(--line);
   background: var(--surface);
 }
-.architecture-track {
+.architecture-clients,
+.architecture-inputs {
   display: grid;
-  grid-template-columns: 1fr 20px 1.6fr 20px 1fr;
-  align-items: center;
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 .architecture-node {
+  min-width: 0;
   padding: 16px 12px;
   border: 1px solid #38363f;
   align-self: stretch;
@@ -874,21 +893,60 @@ ul {
   font-size: 11px;
   line-height: 1.7;
 }
-.architecture-runtime {
-  border-color: #74423f;
+.architecture-planned {
+  border-style: dashed;
 }
-.architecture-pair {
+.architecture-host {
+  margin-bottom: 18px;
+  padding: 17px;
+  border: 1px solid #8d504b;
+  background: #161113;
+}
+.architecture-host-label {
+  color: var(--white);
+  font-family: var(--heading);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.architecture-engine-row {
   display: grid;
-  gap: 15px;
+  grid-template-columns: 1fr 68px 1fr;
+  gap: 8px;
 }
-.architecture-pair > div + div {
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
+.architecture-exchange {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
 }
-.architecture-arrow {
+.architecture-exchange span[aria-hidden] {
   color: var(--red);
   font-size: 23px;
+}
+.prose .architecture-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0;
+  color: #d3b5b2;
+  font-size: 11px;
+  line-height: 1.6;
   text-align: center;
+}
+.architecture-flow span {
+  font-size: 23px;
+  color: var(--red);
+}
+.prose .architecture-return {
+  margin-top: 12px;
+  color: #c8c3c7;
+  font-size: 11px;
+  line-height: 1.8;
 }
 .simulation-architecture figcaption {
   margin-top: 20px;
@@ -922,28 +980,33 @@ ul {
 .project-visuals figcaption strong {
   display: block;
 }
-@media (max-width: 1100px) {
-  .architecture-track {
-    grid-template-columns: 1fr;
-  }
-  .architecture-arrow {
-    transform: rotate(90deg);
-    line-height: 1;
-  }
-  .architecture-pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .architecture-pair > div + div {
-    border-top: 0;
-    padding-top: 0;
-  }
+.early-physics-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 @media (max-width: 600px) {
+  .project-updated {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
   .simulation-architecture {
     padding: 16px;
   }
   .project-visuals {
     grid-template-columns: 1fr;
+  }
+  .architecture-clients,
+  .architecture-inputs,
+  .architecture-engine-row {
+    grid-template-columns: 1fr;
+  }
+  .architecture-exchange {
+    flex-direction: row;
+    padding-block: 4px;
+  }
+  .architecture-exchange span[aria-hidden] {
+    transform: rotate(90deg);
   }
 }
 .next-project {
