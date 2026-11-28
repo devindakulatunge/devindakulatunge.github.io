@@ -30,6 +30,8 @@ The selected cascade uses 19- and 27-tap outer filters and a 46-tap kernel at 10
 
 That is a calculated **96.1% reduction in MAC count**. The comparison excludes coefficient-symmetry savings, separate interpolation scaling, and control overhead. It does not establish a hardware speedup or a power reduction.
 
+The lower-rate kernel still needs supporting filters. The outer stages protect the retained signal before samples are discarded and suppress unwanted images as the rate is restored. I included their arithmetic in the cost model, so the saving accounts for the complete filter chain rather than just the smallest processing stage.
+
 <figure class="project-evidence">
   <a href="/images/dsp/multirate-response.svg" aria-label="Open the multirate response comparison at full size">
     <img src="/images/dsp/multirate-response.svg" alt="Saved single-rate and multirate frequency responses, with harmonic bounds showing the final cascade meets the 0.15 dB passband ripple and 70 dB stopband attenuation limits." width="1000" height="760" loading="lazy" />

@@ -30,6 +30,8 @@ The initial equiripple design used 65 taps and needed 17 coefficient bits to ret
 
 That longer filter passed the original requirements with **14-bit coefficients**. Counting every tap, storage fell from 1,105 to 1,022 bits, a **7.51% reduction**. The selected quantized response has 0.326 dB ripple and 62.700 dB attenuation. This saves coefficient storage; it does not establish a reduction in computation or measured hardware power.
 
+I used the original response limits as the common acceptance test for both designs. After quantizing the actual coefficients, I recalculated the response and checked the passband, stopband, and exact band edges again. This kept the storage comparison tied to two filters that meet the same requirements, rather than comparing word lengths in isolation.
+
 <figure class="project-evidence">
   <a href="/images/dsp/fir-response.svg" aria-label="Open the selected FIR frequency response at full size">
     <img src="/images/dsp/fir-response.svg" alt="Frequency response calculated from the saved floating-point and 14-bit coefficient arrays, showing a high-pass response and an enlarged passband within the original ripple requirement." width="1000" height="760" loading="lazy" />

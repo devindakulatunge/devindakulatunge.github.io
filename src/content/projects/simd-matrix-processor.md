@@ -25,6 +25,8 @@ Matrix multiplication is a useful place to study the connection between software
 
 I built a C library with fixed-point and Float16 arithmetic, each with scalar and two-lane SIMD versions. SIMD means one operation processes multiple values. Here, the two lanes calculate adjacent output columns, with an ordinary scalar path handling an odd final column.
 
+Keeping the caller interface the same made the comparison practical. Input matrices arrive as Float32 arrays; each implementation performs its own conversion and returns the same output shape. The benchmark therefore reflects the cost of using that arithmetic through the library, including the work around the multiplication itself.
+
 ## Making the arithmetic explicit
 
 For **fixed point**, each input matrix gets its own power-of-two scale and signed 16-bit values. Products feed a wider accumulator before a final conversion to Float32. The old compiler exposed a four-byte `long long`, so I represented the wide sum with two 32-bit words and explicit carry handling.

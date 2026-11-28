@@ -37,6 +37,8 @@ All four profiles use the same model and processor: fixed point or Float16 matri
 
 I reused the matrix library without changing its numerical rules. The C interface exposes both hidden layers and output scores, allowing intermediate results to be checked rather than looking only at the final digit.
 
+I kept training and inference as separate interfaces. Training produces a fixed set of parameters; the C implementation consumes the exported values. Checking hidden-layer values as well as final scores helps locate whether a discrepancy starts in input normalisation, one matrix product, or the final class selection. A correct label alone could hide a numerical disagreement earlier in the network.
+
 One integration probe found that the old byte-to-Float32 conversion path changed odd pixel counts. I replaced that path with an exact lookup for the 17 possible input levels and checked the entire input domain.
 
 ## Testing the model and its implementation

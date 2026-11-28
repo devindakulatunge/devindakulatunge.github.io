@@ -54,6 +54,8 @@ The **ESP32-S3 receives numerical signals rather than full video**. Its planned 
 
 The proposed Wi-Fi interface carries compact signals, timestamps, and quality information to the controller, with processed measurements and status returned to the host. TLS, host-certificate verification, and authentication are planned parts of that interface.
 
+An analysis result also needs context. In the proposed interface, I would keep the analysis window’s capture times, quality flags, and message arrival time alongside the measurement. That would make it possible to distinguish a weak optical signal from a delayed transfer, and inspect why a particular window was accepted or rejected.
+
 ## Decisions that shape the design
 
 - **Split the image and numerical work.** Sending extracted colour signals avoids requiring the controller to acquire and process full camera frames. The host and embedded software have explicit responsibilities and a defined interface.

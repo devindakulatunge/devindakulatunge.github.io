@@ -91,6 +91,8 @@ Keeping those responsibilities clear matters. The renderer follows the physical 
 
 A camera image also has to match the state it was requested for, even when rendering takes longer than a physics step. I worked on carrying that state through capture and returning the image to the core, including rejecting old images after a reset.
 
+That state reference also makes failures easier to investigate. A wrong camera image can come from the robot pose, scene alignment, or the capture handoff. Keeping the physical state and capture identity explicit gives me a way to inspect each boundary separately, instead of judging correctness from the main viewport alone.
+
 ## One environment, two jobs
 
 The ground must do two different jobs: support physical contact and provide a convincing view for the camera. A detailed visual scene alone does not define the surface a wheel touches.

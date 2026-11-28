@@ -27,6 +27,14 @@ Digital design becomes more concrete when a functional model is compared with an
 - Checking how input timing affects observed waveforms.
 - Examining assertion, branch, statement, and toggle coverage.
 
+## Reading timing alongside function
+
+An RTL waveform shows how the logic behaves under its simulation model. Gate level simulation adds implementation delays, so I also look at when a value becomes stable relative to the clock and input stimulus. Timing reports and annotated waveforms provide two views of that question: whether a path meets its constraint, and how the signals change over time.
+
+## Using coverage to guide inspection
+
+Coverage shows which parts of the design and its checks were exercised. I read branch, statement, toggle, and assertion coverage alongside the stimulus and expected behaviour. Unexercised cases identify areas to inspect; a covered statement or transition still needs a meaningful check of the result. The aim is to understand what the tests establish and where their evidence stops.
+
 ## The connection to my background
 
 At Synopsys Inc, I worked on power estimation and signoff validation for PrimePower. These laboratory exercises build on my interest in relating tool output to the behavior of the underlying design.

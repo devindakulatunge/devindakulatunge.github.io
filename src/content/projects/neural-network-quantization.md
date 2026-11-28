@@ -32,6 +32,8 @@ The starting configuration used four-bit weights and one guard bit. Guard bits g
 
 I compared guard-bit settings while keeping the four-bit weights and two shift-add terms unchanged. Four guard bits were the smallest tested setting that removed accumulator clipping across both datasets and the full 4–8-bit input/output sweep. That establishes a result for these data, not an overflow guarantee for arbitrary inputs.
 
+Rounding changes the represented weights; saturation replaces an out-of-range sum with a limit. Those effects need different fixes. I checked the accumulator first so that the input/output precision sweep would not hide a range problem inside the network. That kept the reason for each parameter change visible.
+
 <figure class="project-evidence">
   <a href="/images/dsp/quantization-guards.svg" aria-label="Open the accumulator clipping comparison at full size">
     <img src="/images/dsp/quantization-guards.svg" alt="Recorded clipping events summed across both layers, both datasets and input/output widths four through eight: 8121 with one guard bit, 2176 with two, 59 with three, and zero with four through six." width="1000" height="580" loading="lazy" />

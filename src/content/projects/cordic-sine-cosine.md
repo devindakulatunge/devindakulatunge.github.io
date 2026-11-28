@@ -32,6 +32,8 @@ I searched **12,696 combinations** of coordinate precision, angle precision, and
 
 For these phases, the selected configuration uses **13-bit coordinates, 12-bit angles, and 11 iterations**. Its largest absolute output error is 0.000974924. The integer model was checked against the unchanged course simulator, keeping its rounding and wraparound behaviour explicit.
 
+The stored-integer model gave me visibility into each step: the residual angle, rotation direction, coordinate values, and any overflow. When a neighbouring configuration failed, I could inspect where its decisions or values diverged, rather than only comparing the final sine or cosine. This helped connect the parameter search to a specific arithmetic cause.
+
 <figure class="project-evidence">
   <a href="/images/dsp/cordic-errors.svg" aria-label="Open the eight-phase CORDIC output errors at full size">
     <img src="/images/dsp/cordic-errors.svg" alt="Recorded absolute cosine and sine errors at phases 21 through 336 degrees. All sixteen errors are below 0.001; the maximum is approximately 0.000974924." width="1000" height="580" loading="lazy" />
