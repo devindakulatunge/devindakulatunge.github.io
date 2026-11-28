@@ -10,52 +10,38 @@ const { data, id } = project;
 ---
 
 <article class="project-card">
-  <div class="project-media">
-    <a class="project-image-link" href={`/work/${id}/`} aria-label={`Read about ${data.title}`}>
-      <div class:list={['project-image', { 'project-image--demo': Boolean(data.demoVideo) }]}>
-        {data.video ? (
-          <video
-            src={data.video}
-            poster={data.image}
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="metadata"
-            data-project-preview
-            aria-hidden="true"
-          ></video>
-        ) : (
-          <img
-            src={data.image}
-            alt={data.imageAlt}
-            width="900"
-            height="620"
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchpriority={index === 0 ? 'high' : 'auto'}
-            decoding="async"
-          />
-        )}
-        <span class="project-number">0{index + 1}</span>
-        <span class="project-stage">{data.status}</span>
-        <span class="image-link-icon">
-          <Icon name="external" size={23} />
-        </span>
-      </div>
-    </a>
-    {data.video && (
-      <button
-        class="preview-toggle"
-        type="button"
-        data-preview-toggle
-        data-project-title={data.shortTitle}
-        aria-label={`Pause ${data.shortTitle} preview`}
-        hidden
-      >
-        <span data-preview-label>Pause preview</span>
-      </button>
-    )}
-  </div>
+  <a class="project-image-link" href={`/work/${id}/`} aria-label={`Read about ${data.title}`}>
+    <div class:list={['project-image', { 'project-image--demo': Boolean(data.demoVideo) }]}>
+      {data.video ? (
+        <video
+          src={data.video}
+          poster={data.image}
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          data-project-preview
+          aria-hidden="true"
+        ></video>
+      ) : (
+        <img
+          src={data.image}
+          alt={data.imageAlt}
+          width="900"
+          height="620"
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'auto'}
+          decoding="async"
+        />
+      )}
+      <span class="project-number">0{index + 1}</span>
+      <span class="project-stage">{data.status}</span>
+      <span class="image-link-icon">
+        <Icon name="external" size={23} />
+      </span>
+    </div>
+  </a>
   <div class="project-meta">
     <span>{data.category}</span>
     <span>{data.year}</span>
@@ -82,41 +68,20 @@ const { data, id } = project;
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   document.querySelectorAll<HTMLVideoElement>('[data-project-preview]').forEach((video) => {
-    const button = video
-      .closest('.project-media')
-      ?.querySelector<HTMLButtonElement>('[data-preview-toggle]');
-    if (!button) return;
-    const label = button.querySelector<HTMLElement>('[data-preview-label]');
-    let manuallyPaused = false;
     let visible = true;
 
-    const updateButton = () => {
-      const action = video.paused ? 'Play' : 'Pause';
-      if (label) label.textContent = `${action} preview`;
-      button.setAttribute('aria-label', `${action} ${button.dataset.projectTitle} preview`);
-    };
     const play = () => {
       video.muted = true;
-      void video.play().catch(updateButton);
+      void video.play().catch(() => {
+        // Leave the poster visible if the browser blocks autoplay.
+      });
     };
     const syncPlayback = () => {
-      if (visible && !document.hidden && !manuallyPaused && !motionPreference.matches) play();
+      if (visible && !document.hidden && !motionPreference.matches) play();
       else video.pause();
     };
 
     video.autoplay = !motionPreference.matches;
-    video.addEventListener('play', updateButton);
-    video.addEventListener('pause', updateButton);
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      if (video.paused) {
-        manuallyPaused = false;
-        play();
-      } else {
-        manuallyPaused = true;
-        video.pause();
-      }
-    });
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -128,7 +93,6 @@ const { data, id } = project;
     observer.observe(video);
     motionPreference.addEventListener('change', syncPlayback);
     document.addEventListener('visibilitychange', syncPlayback);
-    updateButton();
     syncPlayback();
   });
 </script>
