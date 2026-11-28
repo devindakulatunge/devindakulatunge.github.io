@@ -130,7 +130,6 @@ ul {
   width: 4rem;
   height: 4rem;
   object-fit: contain;
-  image-rendering: pixelated;
 }
 .brand-copy {
   min-width: 0;
@@ -512,7 +511,6 @@ ul {
   display: block;
   width: 100%;
   height: auto;
-  image-rendering: pixelated;
 }
 .about-lead {
   font-family: var(--heading);
