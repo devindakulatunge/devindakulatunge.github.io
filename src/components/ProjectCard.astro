@@ -23,7 +23,15 @@ const updatedLabel = data.updated
     href={`/work/${id}/`}
     aria-label={`Read about ${data.title}${data.previewLabel ? `. ${data.previewLabel}` : ''}`}
   >
-    <div class:list={['project-image', { 'project-image--demo': Boolean(data.demoVideo) }]}>
+    <div
+      class:list={[
+        'project-image',
+        {
+          'project-image--demo': Boolean(data.demoVideo),
+          'project-image--snapshot': data.imageIsSnapshot,
+        },
+      ]}
+    >
       {data.video ? (
         <video
           src={data.video}
@@ -40,8 +48,8 @@ const updatedLabel = data.updated
         <img
           src={data.image}
           alt={data.imageAlt}
-          width="900"
-          height="620"
+          width={data.imageWidth || 900}
+          height={data.imageHeight || 620}
           loading={index === 0 ? 'eager' : 'lazy'}
           fetchpriority={index === 0 ? 'high' : 'auto'}
           decoding="async"

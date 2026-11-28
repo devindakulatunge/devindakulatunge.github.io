@@ -8,10 +8,13 @@ status: Implemented · Simulator tested
 year: '2026'
 updated: '2026-11-24'
 order: 3
-image: /images/assp/matrix-architecture.svg
-bannerImage: /images/assp/matrix-banner.svg
-imageAlt: Simplified two-lane matrix-processing architecture, with recorded 16 by 16 Float16 simulator cycles falling from 147616 to 118874.
-mediaCaption: Architecture illustration · Recorded 16 × 16 Float16 full-call cycles on the processor simulator.
+image: /images/project-snapshots/matrix-cycles.png
+imageIsSnapshot: true
+imageWidth: 2420
+imageHeight: 770
+previewLabel: Original benchmark plots
+imageAlt: Original benchmark plot comparing scalar and two-lane SIMD simulator cycles for Float16 and fixed-point multiplication across four matrix shapes.
+mediaCaption: Original project benchmark figure · Full matrix-call cycles from the architectural simulator, on a logarithmic scale.
 tags: [C, C++, Python, TCE / OpenASIP, SIMD, Fixed point, Float16, Linux]
 role: Numerical design, C matrix kernels, C++ processor-operation models, independent reference tests, and benchmark analysis.
 contribution: Developed the numerical kernels, two-lane processor operations, and tests comparing correctness, precision, and execution cost.
@@ -43,7 +46,7 @@ Early probes found that the installed half-conversion path failed on 2,046 nonze
 
 <figure class="project-evidence project-evidence--processor">
   <a href="/images/assp/processor-prode.png" aria-label="Open the original processor-model screenshot">
-    <img src="/images/assp/processor-prode.png" alt="Actual TTA Processor Designer view of the tested architecture, showing function units, register files, and three buses." width="1000" height="1030" loading="lazy" />
+    <img src="/images/assp/processor-prode.png" alt="Actual TTA Processor Designer view of the tested architecture, showing function units, register files, and three buses." width="1000" height="1032" loading="lazy" />
   </a>
   <figcaption>Actual model opened in Prode. This view shows the top of the original screenshot; open it to inspect the architecture.</figcaption>
 </figure>
@@ -57,10 +60,10 @@ The tests include rectangular matrices, odd columns, very small values, overflow
 ## What the measurements showed
 
 <figure class="project-evidence">
-  <a href="/images/assp/matrix-cycles.svg" aria-label="Open the matrix benchmark chart at full size">
-    <img src="/images/assp/matrix-cycles.svg" alt="Recorded full-call simulator cycles for 16 by 16 matrices: Float16 scalar 147616 and SIMD 118874; fixed-point scalar 244690 and SIMD 225047." width="900" height="520" loading="lazy" />
+  <a href="/images/project-snapshots/matrix-accuracy.png" aria-label="Open the original project figure at full size">
+    <img src="/images/project-snapshots/matrix-accuracy.png" alt="Original numerical-error plot for fixed-point and Float16 matrix multiplication against the original-input binary64 reference." width="1760" height="726" loading="lazy" />
   </a>
-  <figcaption>Recorded 16 × 16 benchmark. The interval includes the matrix call, conversion, allocation, and the same marker overhead in both variants.</figcaption>
+  <figcaption>Original project accuracy figure. Error against the wider reference is separate from the bit-for-bit agreement between scalar and SIMD implementations.</figcaption>
 </figure>
 
 <div class="project-results" role="region" aria-label="Matrix benchmark results" tabindex="0">

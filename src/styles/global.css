@@ -316,6 +316,15 @@ ul {
 .project-image--demo video {
   object-fit: contain;
 }
+.project-image--snapshot {
+  padding: 48px 12px 52px;
+}
+.project-image--snapshot img {
+  object-fit: contain;
+}
+.project-image-link:hover .project-image--snapshot img {
+  transform: none;
+}
 .project-preview-label {
   position: absolute;
   left: 15px;
@@ -803,6 +812,22 @@ ul {
   height: 390px;
   object-fit: contain;
   background: #101014;
+}
+.project-banner--snapshot > a {
+  display: block;
+  background: #101014;
+}
+.project-banner.project-banner--snapshot img {
+  display: block;
+  height: auto;
+  max-height: 680px;
+  aspect-ratio: auto;
+}
+.project-banner--snapshot figcaption a {
+  display: inline-block;
+  margin-left: 0.5rem;
+  color: var(--white);
+  text-underline-offset: 3px;
 }
 .project-banner video {
   display: block;

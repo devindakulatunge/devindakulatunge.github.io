@@ -7,10 +7,13 @@ category: Signal processing
 status: Completed · MATLAB study
 year: '2026'
 order: 6
-image: /images/dsp/fir-architecture.svg
-bannerImage: /images/dsp/fir-banner.svg
-imageAlt: A high-pass filter response with a 30 kHz sample rate and a selected 73-tap, 14-bit coefficient design, saving 7.51 percent of coefficient storage against the compared baseline.
-mediaCaption: Design illustration from the saved filter coefficients · Storage comparison counts every tap and excludes symmetry reduction.
+image: /images/project-snapshots/fir-filter-designer.png
+imageIsSnapshot: true
+imageWidth: 1600
+imageHeight: 900
+previewLabel: Original tool screenshot
+imageAlt: Original MATLAB Filter Designer screenshot showing the initial high-pass design, a 30 kHz sample rate, 4.5 and 5.6 kHz band edges, and 0.5 dB and 60 dB targets.
+mediaCaption: Original Filter Designer screenshot · Initial floating-point design. The selected 73-tap, 14-bit result is evaluated below.
 tags: [MATLAB, FIR filters, Fixed point, Signal Processing Toolbox, Fixed-Point Designer]
 role: Designed and compared equiripple filters, searched coefficient formats, bounded accumulator growth, and analysed rounding with the supplied FIR simulator.
 contribution: Designed the filters and precision sweeps, checked overflow bounds, and compared response quality with coefficient storage.
@@ -33,10 +36,17 @@ That longer filter passed the original requirements with **14-bit coefficients**
 I used the original response limits as the common acceptance test for both designs. After quantizing the actual coefficients, I recalculated the response and checked the passband, stopband, and exact band edges again. This kept the storage comparison tied to two filters that meet the same requirements, rather than comparing word lengths in isolation.
 
 <figure class="project-evidence">
-  <a href="/images/dsp/fir-response.svg" aria-label="Open the selected FIR frequency response at full size">
-    <img src="/images/dsp/fir-response.svg" alt="Frequency response calculated from the saved floating-point and 14-bit coefficient arrays, showing a high-pass response and an enlarged passband within the original ripple requirement." width="1000" height="760" loading="lazy" />
+  <a href="/images/project-snapshots/fir-passband.png" aria-label="Open the original project figure at full size">
+    <img src="/images/project-snapshots/fir-passband.png" alt="Original MATLAB passband plot comparing the selected floating-point prototype with its signed fourteen-bit coefficient response." width="3076" height="1713" loading="lazy" />
   </a>
-  <figcaption>Response recalculated from the saved coefficients. The quantized filter is checked against the original 0.5 dB and 60 dB requirements, including the band edges.</figcaption>
+  <figcaption>Original passband figure from the selected 73-tap design. The quantized coefficients give 0.326 dB ripple, within the original 0.5 dB limit.</figcaption>
+</figure>
+
+<figure class="project-evidence">
+  <a href="/images/project-snapshots/fir-stopband.png" aria-label="Open the original project figure at full size">
+    <img src="/images/project-snapshots/fir-stopband.png" alt="Original MATLAB stopband plot comparing the floating-point and fourteen-bit coefficient responses below the minus sixty dB requirement." width="3102" height="1713" loading="lazy" />
+  </a>
+  <figcaption>Original stopband figure. The selected quantized design gives 62.700 dB attenuation and is checked at the exact band edge.</figcaption>
 </figure>
 
 ## Giving the accumulator enough room
@@ -52,10 +62,10 @@ Using the unchanged course FIR simulator, I compared sine and random inputs, the
 I also tested how far the product register could be shortened under a chosen 0.5 dB error-power allowance. Removing nine bits leaves a **16-bit product register** and raises recorded error power by 0.196 dB. Removing ten raises it by 0.536 dB, exceeding that allowance.
 
 <figure class="project-evidence">
-  <a href="/images/dsp/fir-precision.svg" aria-label="Open the FIR precision experiments at full size">
-    <img src="/images/dsp/fir-precision.svg" alt="Recorded output error improves through nine fractional bits, then worsens with clipping. A second plot shows nine removed product bits within the 0.5 dB allowance and ten just outside it." width="1000" height="600" loading="lazy" />
+  <a href="/images/project-snapshots/fir-product-precision.png" aria-label="Open the original project figure at full size">
+    <img src="/images/project-snapshots/fir-product-precision.png" alt="Original MATLAB product-register sweep showing error power across the full range and an enlarged view near the half dB allowance." width="4430" height="2151" loading="lazy" />
   </a>
-  <figcaption>Both sweeps use the same 256-sample random record. The product-register plot enlarges the decision boundary; the downloadable data include the complete sweep.</figcaption>
+  <figcaption>Original product-register experiment on the saved 256-sample random record. Removing nine bits leaves a 16-bit register and raises error power by 0.196 dB; removing ten exceeds the 0.5 dB allowance.</figcaption>
 </figure>
 
 ## Evidence and limits

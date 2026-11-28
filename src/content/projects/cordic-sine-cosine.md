@@ -7,10 +7,13 @@ category: Signal processing
 status: Completed · MATLAB study
 year: '2026'
 order: 7
-image: /images/dsp/cordic-architecture.svg
-bannerImage: /images/dsp/cordic-banner.svg
-imageAlt: Recorded CORDIC sine and cosine samples around the unit circle, with eleven iterations, thirteen-bit coordinates, and twelve-bit angles meeting the 0.001 error requirement at eight specified phases.
-mediaCaption: Numerical design illustration using the recorded eight CORDIC outputs · Accuracy is specific to these phases and arithmetic settings.
+image: /images/project-snapshots/cordic-waveforms.png
+imageIsSnapshot: true
+imageWidth: 2246
+imageHeight: 1322
+previewLabel: Original MATLAB results
+imageAlt: Original MATLAB sine and cosine samples and absolute errors for the selected CORDIC configuration at eight phases.
+mediaCaption: Original MATLAB output · Eight-phase sine/cosine comparison using 13-bit coordinates, 12-bit angles and 11 iterations.
 tags: [MATLAB, CORDIC, Fixed point, Numerical modelling, Fixed-Point Designer]
 role: Developed rotation calculations, a stored-integer model and parameter search, adapted the supplied CORDIC driver, and investigated boundary failures.
 contribution: Modelled the arithmetic, searched word lengths and iteration counts, and traced an unexpected error increase to a quantized angle decision.
@@ -34,30 +37,23 @@ For these phases, the selected configuration uses **13-bit coordinates, 12-bit a
 
 The stored-integer model gave me visibility into each step: the residual angle, rotation direction, coordinate values, and any overflow. When a neighbouring configuration failed, I could inspect where its decisions or values diverged, rather than only comparing the final sine or cosine. This helped connect the parameter search to a specific arithmetic cause.
 
-<figure class="project-evidence">
-  <a href="/images/dsp/cordic-errors.svg" aria-label="Open the eight-phase CORDIC output errors at full size">
-    <img src="/images/dsp/cordic-errors.svg" alt="Recorded absolute cosine and sine errors at phases 21 through 336 degrees. All sixteen errors are below 0.001; the maximum is approximately 0.000974924." width="1000" height="580" loading="lazy" />
-  </a>
-  <figcaption>All eight specified phases, compared with double-precision sine and cosine at the original angles. Lines connect discrete test points as a visual guide.</figcaption>
-</figure>
-
 ## Why one more iteration failed
 
 Eleven iterations pass. Twelve fail at the same word lengths. I traced this to the stored residual angle at 156° and 336°: it had rounded to zero, although the residual calculated with unquantized angles was negative.
 
 The direction rule treats zero as positive. The extra step therefore turns the wrong way and raises the largest error to 0.001463206. Increasing the iteration count helps only when the angle representation still supports the required decision.
 
-<figure class="project-evidence">
-  <a href="/images/dsp/cordic-boundaries.svg" aria-label="Open the neighbouring CORDIC configurations at full size">
-    <img src="/images/dsp/cordic-boundaries.svg" alt="The selected configuration passes, while one fewer coordinate bit, one fewer angle bit, ten iterations, and twelve iterations all exceed the 0.001 error threshold." width="1000" height="580" loading="lazy" />
-  </a>
-  <figcaption>Recorded boundary checks against the same strict output-error requirement. Each row changes one setting from the selected configuration.</figcaption>
-</figure>
-
 ## Checking the rotation itself
 
 For a 159.9° vector rotation, a 90° initialization brings the remaining angle into the basic CORDIC range. Six smaller rotations leave a residual magnitude of about 0.1201°, within the 0.2° requirement. I tracked the gain separately so that angle error and coordinate scaling were not confused.
 
 I also searched a three-valued sequence, allowing a rotation to be skipped. For the −11.25° transform rotator, three active rotations give a residual of about 0.05993°, with the resulting gain recorded for compensation.
+
+<figure class="project-evidence">
+  <a href="/images/project-snapshots/cordic-residuals.png" aria-label="Open the original project figure at full size">
+    <img src="/images/project-snapshots/cordic-residuals.png" alt="Original residual-angle plots for the six-step vector rotation and the three-active-rotation transform rotator." width="2044" height="783" loading="lazy" />
+  </a>
+  <figcaption>Original rotation study. The vector rotation ends at about −0.1201° residual; the transform rotator ends at about +0.05993°. These are angle residuals, separate from the sine/cosine output errors above.</figcaption>
+</figure>
 
 The [eight output samples](/data/dsp/cordic-samples.csv) and [boundary configurations](/data/dsp/cordic-boundaries.csv) contain the recorded measurements. These findings apply to the stated phases, search grid, and rounding rules; they are not hardware timing or power measurements.

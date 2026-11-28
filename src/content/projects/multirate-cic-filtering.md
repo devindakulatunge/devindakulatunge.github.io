@@ -7,10 +7,13 @@ category: Signal processing
 status: Completed · MATLAB study
 year: '2026'
 order: 8
-image: /images/dsp/multirate-architecture.svg
-bannerImage: /images/dsp/multirate-banner.svg
-imageAlt: A two-stage filter changing rates from 120 to 30 to 10 and back to 120 kHz, with a calculated MAC count reduction from 54.72 million to 2.14 million per second.
-mediaCaption: Rate-conversion architecture illustration · MAC counts are calculated under the stated model, not measured hardware speed or power.
+image: /images/project-snapshots/multirate-response.png
+imageIsSnapshot: true
+imageWidth: 2604
+imageHeight: 2137
+previewLabel: Original MATLAB results
+imageAlt: Original MATLAB overall-response and enlarged passband plots comparing the multirate cascade, single-rate reference and harmonic bounds.
+mediaCaption: Original MATLAB result · Overall response and conservative harmonic bounds. Computation savings are calculated operation counts.
 tags: [MATLAB, Multirate DSP, Polyphase filters, CIC filters, Fixed point]
 role: Compared rate-conversion structures, designed the multirate cascade, checked harmonic response bounds, and tested CIC word length against an equivalent FIR.
 contribution: Selected the rate changes and filter parameters, checked the complete response, and verified fixed-point CIC behaviour at input limits.
@@ -32,13 +35,6 @@ That is a calculated **96.1% reduction in MAC count**. The comparison excludes c
 
 The lower-rate kernel still needs supporting filters. The outer stages protect the retained signal before samples are discarded and suppress unwanted images as the rate is restored. I included their arithmetic in the cost model, so the saving accounts for the complete filter chain rather than just the smallest processing stage.
 
-<figure class="project-evidence">
-  <a href="/images/dsp/multirate-response.svg" aria-label="Open the multirate response comparison at full size">
-    <img src="/images/dsp/multirate-response.svg" alt="Saved single-rate and multirate frequency responses, with harmonic bounds showing the final cascade meets the 0.15 dB passband ripple and 70 dB stopband attenuation limits." width="1000" height="760" loading="lazy" />
-  </a>
-  <figcaption>Saved response samples from the final MATLAB run. Acceptance used a denser grid with exact band edges; the conservative harmonic bounds give 0.144 dB ripple and 74.396 dB attenuation.</figcaption>
-</figure>
-
 ## Checking what rate changes can hide
 
 An impulse response at one alignment does not describe every output of this multirate system. Downsampling can fold unwanted frequencies into the retained band, while upsampling can create images.
@@ -46,6 +42,13 @@ An impulse response at one alignment does not describe every output of this mult
 I checked all twelve output harmonics and bounded their combined contribution, then compared the harmonic calculation with time-domain tone tests. The completed cascade passes even though individual filters miss some of their tighter design targets. I checked the assembled response rather than treating the design-tool inputs as achieved performance.
 
 A separate rational-converter study moved computation around a 5/3 rate change using polyphase branches. Its efficient schedule matched the reference output and reduced the calculated work from 5.16 billion to 344 million MAC/s by avoiding operations on inserted zeros and discarded samples.
+
+<figure class="project-evidence">
+  <a href="/images/project-snapshots/multirate-polyphase.png" aria-label="Open the original project figure at full size">
+    <img src="/images/project-snapshots/multirate-polyphase.png" alt="Original project diagram of a five-over-three rational converter with three polyphase branches." width="2406" height="742" loading="lazy" />
+  </a>
+  <figcaption>Original rational-converter study diagram. This separate 5/3 example uses a 43 MHz input and an internal 215 MHz upsampled rate; it is distinct from the 120 kHz filter cascade above.</figcaption>
+</figure>
 
 ## When overflow is part of the design
 
@@ -56,10 +59,10 @@ With a decimation factor of four, the unnormalised gain is 1,024. A 10-bit input
 The integrators can wrap internally under matching two’s-complement modular arithmetic. The later differences still recover the correct bounded result. Saturating those internal sums would break that cancellation.
 
 <figure class="project-evidence">
-  <a href="/images/dsp/cic-output.svg" aria-label="Open the CIC output and range checks at full size">
-    <img src="/images/dsp/cic-output.svg" alt="Recorded five-stage CIC output settles to 1024 for unit input. Range checks give 2044 for the largest positive input and minus 2048 for the negative limit, matching the equivalent FIR exactly." width="1000" height="680" loading="lazy" />
+  <a href="/images/project-snapshots/cic-stages.png" aria-label="Open the original project figure at full size">
+    <img src="/images/project-snapshots/cic-stages.png" alt="Original MATLAB traces for all five integrator and comb stages, showing internal wrapping and a final output settling to 1024 for unit input." width="2252" height="2674" loading="lazy" />
   </a>
-  <figcaption>Recorded outputs from the unchanged course CIC simulator. Each constant-input test uses 500 input samples and returns 125 outputs; all match the equivalent FIR with zero absolute error.</figcaption>
+  <figcaption>Original unit-input simulation with 500 input samples. Internal integrator wrapping is visible while the final comb output settles to 1,024. Separate limit tests are retained in the linked test data.</figcaption>
 </figure>
 
 ## Test the boundary, including a failing choice

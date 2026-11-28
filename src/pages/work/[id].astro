@@ -62,7 +62,7 @@ const next = projects[(projects.findIndex((item) => item.id === project.id) + 1)
         <dd>{data.progress}</dd>
       </div>
     </dl>
-    <figure class="project-banner">
+    <figure class:list={['project-banner', { 'project-banner--snapshot': data.imageIsSnapshot }]}>
       {data.demoVideo ? (
         <video
           controls
@@ -76,6 +76,18 @@ const next = projects[(projects.findIndex((item) => item.id === project.id) + 1)
           <source src={data.demoVideo} type="video/mp4" />
           <a href={data.demoVideo}>Download the prototype demonstration</a>
         </video>
+      ) : data.imageIsSnapshot ? (
+        <a
+          href={data.image}
+          aria-label={`Open the original project image for ${data.shortTitle} at full size`}
+        >
+          <img
+            src={data.image}
+            alt={data.imageAlt}
+            width={data.imageWidth || 900}
+            height={data.imageHeight || 620}
+          />
+        </a>
       ) : data.bannerImage ? (
         <picture>
           <source media="(max-width: 820px)" srcset={data.image} />
@@ -84,7 +96,10 @@ const next = projects[(projects.findIndex((item) => item.id === project.id) + 1)
       ) : (
         <img src={data.image} alt={data.imageAlt} width="900" height="620" />
       )}
-      <figcaption>{data.mediaCaption || `Architecture illustration · ${data.context}`}</figcaption>
+      <figcaption>
+        {data.mediaCaption || `Architecture illustration · ${data.context}`}
+        {data.imageIsSnapshot && <a href={data.image}>View full-size image</a>}
+      </figcaption>
     </figure>
     <div class="project-body">
       <aside class="project-facts">

@@ -71,10 +71,12 @@ Describe your work and the important decisions.
 Include evidence and state the limits of what was tested.
 ```
 
-Categories currently supported by the schema are `Robotics`, `Embedded systems`, and `Digital design`. Update `src/content.config.ts` to add a category. The homepage shows every project directly, without filters. Each card includes its stage and a short personal contribution; the project page adds a fuller contribution and progress summary before the illustration.
+Categories currently supported by the schema are `Robotics`, `Embedded systems`, `Computer architecture`, and `Signal processing`. Update `src/content.config.ts` to add a category. The homepage shows every project directly, without filters. Each card includes its stage and a short personal contribution; the project page adds a fuller contribution and progress summary before the project media.
 
 Optional frontmatter fields:
 
+- `imageIsSnapshot`: set to `true` for original project screenshots or plots. The card preserves the whole image, and the case-study banner links to the full-size original.
+- `imageWidth` and `imageHeight`: original pixel dimensions for snapshot images.
 - `repository`: a real repository URL, shown as a link on the project page.
 - `video`: an MP4 or WebM path, used as a muted, looping gallery preview with the image as its poster.
 

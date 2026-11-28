@@ -7,10 +7,13 @@ category: Signal processing
 status: Completed · MATLAB study
 year: '2026'
 order: 5
-image: /images/dsp/quantization-architecture.svg
-bannerImage: /images/dsp/quantization-banner.svg
-imageAlt: A 300 to 10 to 3 network with four-bit weights, four guard bits, and eight-bit input/output, alongside the recorded output-error standard deviation of 2.8136.
-mediaCaption: Numerical architecture illustration · Results use the supplied network and generated test data, not a classification benchmark.
+image: /images/project-snapshots/quantization-standard-deviation.png
+imageIsSnapshot: true
+imageWidth: 3408
+imageHeight: 1509
+previewLabel: Original MATLAB results
+imageAlt: Original MATLAB precision sweep and enlarged seven- and eight-bit comparison against the 2.85 output-error threshold.
+mediaCaption: Original MATLAB result · Sample standard deviation over 600 scalar test-output errors, with an enlarged view near the acceptance threshold.
 tags: [MATLAB, Fixed point, Quantization, Neural networks, Numerical testing]
 role: Implemented the weight-quantization function, investigated accumulator clipping, and compared precision settings against a floating-point reference.
 contribution: Implemented and checked quantization, investigated clipping, and selected a precision budget from recorded error measurements.
@@ -35,10 +38,10 @@ I compared guard-bit settings while keeping the four-bit weights and two shift-a
 Rounding changes the represented weights; saturation replaces an out-of-range sum with a limit. Those effects need different fixes. I checked the accumulator first so that the input/output precision sweep would not hide a range problem inside the network. That kept the reason for each parameter change visible.
 
 <figure class="project-evidence">
-  <a href="/images/dsp/quantization-guards.svg" aria-label="Open the accumulator clipping comparison at full size">
-    <img src="/images/dsp/quantization-guards.svg" alt="Recorded clipping events summed across both layers, both datasets and input/output widths four through eight: 8121 with one guard bit, 2176 with two, 59 with three, and zero with four through six." width="1000" height="580" loading="lazy" />
+  <a href="/images/project-snapshots/quantization-baseline-warning.png" aria-label="Open the original project figure at full size">
+    <img src="/images/project-snapshots/quantization-baseline-warning.png" alt="Original output showing accumulator saturation in both layers during calibration and testing with four-bit input/output, four-bit weights and one guard bit." width="1269" height="308" loading="lazy" />
   </a>
-  <figcaption>Recorded accumulator clips across both layers, calibration and test data, and all five input/output widths. The plotted counts use a labelled logarithmic scale.</figcaption>
+  <figcaption>Original baseline output. With four-bit input/output and one guard bit, both layers report accumulator saturation. The guard-bit sweep below records the wider comparison.</figcaption>
 </figure>
 
 ## Choosing the input/output width
@@ -48,10 +51,10 @@ With the clipping issue addressed, I compared the quantized and floating-point o
 The requirement was a sample standard deviation of output error below 2.85. Seven input/output bits gave 2.9814; eight gave **2.8136**, passing with a small margin. Additional checks at two and three bits also failed, making eight the smallest passing width among the tested 2–8-bit settings.
 
 <figure class="project-evidence">
-  <a href="/images/dsp/quantization-error.svg" aria-label="Open the quantization error sweep at full size">
-    <img src="/images/dsp/quantization-error.svg" alt="Sample standard deviation of output error decreases as input/output precision increases. Seven bits fails the 2.85 threshold; eight bits passes at 2.813633." width="1000" height="580" loading="lazy" />
+  <a href="/images/project-snapshots/quantization-output-comparison.png" aria-label="Open the original project figure at full size">
+    <img src="/images/project-snapshots/quantization-output-comparison.png" alt="Original MATLAB scatter plots comparing fixed-point and floating-point outputs at four through eight input/output bits, with mean error and standard deviation for each." width="2949" height="3919" loading="lazy" />
   </a>
-  <figcaption>Recorded sample standard deviation over 600 scalar test-output errors. The right panel enlarges the seven- and eight-bit comparison.</figcaption>
+  <figcaption>Original output-comparison figure. Each panel contains the same 600 scalar test outputs at one input/output width. The equality line and error bands show both spread and offset.</figcaption>
 </figure>
 
 ## Checking what the result actually means
