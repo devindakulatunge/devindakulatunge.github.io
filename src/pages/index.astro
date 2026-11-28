@@ -42,9 +42,14 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         <p class="about-location">
           <span class="location-dot"></span>Based in {profile.location}
         </p>
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="text-link">
-          Find me on GitHub <Icon name="external" size={18} />
-        </a>
+        <div class="about-links">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="text-link">
+            Find me on GitHub <Icon name="external" size={18} />
+          </a>
+          <a href={profile.resume} download class="text-link">
+            Download resume (PDF) <Icon name="down" size={18} />
+          </a>
+        </div>
         <figure class="about-character">
           <Image
             src={devindaPortrait}

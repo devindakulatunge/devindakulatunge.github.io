@@ -5,6 +5,7 @@ export const profile = {
   email: 'Devinda.Kulatunge@student.oulu.fi',
   github: 'https://github.com/devindakulatunge',
   repository: 'https://github.com/devindakulatunge/devindakulatunge.github.io',
+  resume: '/files/Devinda_Kulatunge_Resume.pdf',
   roles: ['Software Architect', 'Systems Engineer'],
   focus: ['Robotics', 'EDA', 'SoC Power Analysis'],
   description:
