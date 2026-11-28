@@ -67,9 +67,9 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           practical problems.
         </p>
         <p>
-          After studying at the University of Nottingham, I worked at Synopsys Inc on power
-          estimation and signoff validation for PrimePower. I’m now pursuing an MSc in Computer
-          Science and Engineering at the University of Oulu, specializing in Computer Engineering.
+          After studying at the University of Nottingham, I worked at Synopsys Inc on SoC power
+          analysis with PrimePower. I’m now pursuing an MSc in Computer Science and Engineering at
+          the University of Oulu, specializing in Computer Engineering.
         </p>
         <p>
           My current projects take that interest into robot simulation and embedded sensing. I’m
@@ -111,16 +111,16 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             <div>
               <h3>Synopsys Inc</h3>
               <p>
-                Power Estimation &amp; Signoff Validation Engineer
+                Power Estimation &amp; Signoff Engineer
                 <br />
                 <span>PrimePower</span>
               </p>
               <p>
-                I designed a validation automation framework for PrimePower to make runs
-                reproducible and results easier to compare. It combined distributed C++ regression
-                runs, standardized outputs, Python analysis, and Dash/Plotly dashboards. I also
-                investigated power mismatches through waveforms and switching activity, tracing
-                discrepancies down to individual cells and design partitions.
+                My work covered dynamic, leakage, and short-circuit power analysis, from individual
+                cells to design partitions. I investigated switching activity propagation and Q/QN
+                output polarity in flip-flops and multi-bit flip-flops, checking that inferred
+                activity matched the logic. I also profiled runtime and memory use, and used
+                waveforms and Python scripts to investigate power discrepancies.
               </p>
             </div>
           </div>
