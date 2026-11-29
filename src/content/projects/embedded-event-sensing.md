@@ -12,7 +12,7 @@ image: /images/webcam-aspiration-architecture.svg
 imageAlt: Proposed architecture with an RGB webcam connected by USB to a Linux host, numerical features and results exchanged with an ESP32-S3 over Wi-Fi, and local vibration for unavailable monitoring.
 mediaCaption: Proposed architecture · The webcam connects to the host. Numerical signals cross Wi-Fi; processed results return to the host. Local vibration indicates unavailable monitoring.
 technologyLabel: Planned technology stack
-tags: [C/C++, ESP32-S3, Python, OpenCV, Linux, Signal processing, Wi-Fi]
+tags: [IoT, C/C++, ESP32-S3, Python, OpenCV, Linux, Signal processing, Wi-Fi]
 inProgressTags: [TLS and authentication, Optional respiration analysis]
 role: My responsibilities cover webcam capture and timing, feature delivery, embedded colour and pulse processing, controller interfaces, and local status logic. Integration, testing, analysis, and documentation are shared.
 contribution: Webcam capture, embedded colour and pulse processing, and controller interfaces are my responsibilities in the proposed system.
