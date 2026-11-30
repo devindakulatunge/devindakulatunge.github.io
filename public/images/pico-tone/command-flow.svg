@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060" role="img" aria-labelledby="title desc">
+<title id="title">How a command reaches the piezo</title>
+<desc id="desc">The phone writes a Bluetooth byte. BTstack calls a write callback, which updates the requested frequency. USB can update the same setting. The main loop sets the hardware PWM, whose GP15 output drives the piezo through a resistor.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#b52a3c" stroke-width="2"/></marker></defs>
+<rect width="1200" height="1060" rx="20" fill="#f5f6f8"/>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#192333}.title{font-size:32px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#526173}.box{fill:white;stroke:#c5cfda;stroke-width:2}.arrow{fill:none;stroke:#b52a3c;stroke-width:3;marker-end:url(#arrow)}</style>
+<text x="52" y="66" class="title">One command, two independent kinds of work</text>
+<text x="52" y="102" class="body">Bluetooth carries a setting. Hardware PWM generates the waveform.</text>
+<rect x="350" y="145" width="795" height="755" rx="24" fill="#e8edf2" stroke="#b8c5d0" stroke-width="2"/>
+<text x="383" y="184" class="head">Pico 2 W</text>
+
+<rect class="box" x="52" y="220" width="245" height="132" rx="12"/>
+<text x="74" y="255" class="head">Phone / LightBlue</text>
+<text x="74" y="286" class="body">Write one byte:</text>
+<text x="74" y="312" class="body">h, l or s</text>
+<rect class="box" x="390" y="220" width="325" height="132" rx="12"/>
+<text x="412" y="255" class="head">CYW43 + BTstack</text>
+<text x="412" y="286" class="body">Receive the BLE write</text>
+<text x="412" y="312" class="body">Background processing</text>
+<rect class="box" x="775" y="220" width="325" height="132" rx="12"/>
+<text x="797" y="255" class="head">Write callback</text>
+<text x="797" y="286" class="body">Check the message</text>
+<text x="797" y="312" class="body">Record the setting</text>
+<rect class="box" x="775" y="425" width="325" height="118" rx="12"/>
+<text x="797" y="460" class="head">Requested frequency</text>
+<text x="797" y="491" class="body">2000, 1000 or 0 Hz</text>
+<rect class="box" x="52" y="425" width="245" height="132" rx="12"/>
+<text x="74" y="460" class="head">Laptop / USB</text>
+<text x="74" y="491" class="body">Same tone commands</text>
+<text x="74" y="517" class="body">r resets the counter</text>
+<rect class="box" x="390" y="425" width="325" height="160" rx="12"/>
+<text x="412" y="460" class="head">Main loop</text>
+<text x="412" y="491" class="body">Read USB; apply setting</text>
+<text x="412" y="517" class="body">Check elapsed time</text>
+<text x="412" y="543" class="body">Sleep for 10 ms</text>
+<rect class="box" x="390" y="695" width="325" height="148" rx="12"/>
+<text x="412" y="730" class="head">PWM peripheral</text>
+<text x="412" y="761" class="body">Counter clock: 1 MHz</text>
+<text x="412" y="787" class="body">Wrap + compare level</text>
+<text x="412" y="813" class="body">Keeps running in hardware</text>
+<rect class="box" x="775" y="695" width="325" height="148" rx="12"/>
+<text x="797" y="730" class="head">GP15 output</text>
+<text x="797" y="761" class="body">Header physical pin 20</text>
+<text x="797" y="787" class="body">470 ohm series resistor</text>
+<text x="797" y="813" class="body">Voltage drives the piezo</text>
+<rect class="box" x="775" y="940" width="325" height="82" rx="12"/>
+<text x="797" y="975" class="head">Piezo disc</text>
+<text x="797" y="1006" class="body">Other lead goes to GND</text>
+<path class="arrow" d="M297 286 H390"/>
+<path class="arrow" d="M715 286 H775"/>
+<path class="arrow" d="M938 352 V425"/>
+<path class="arrow" d="M775 484 H715"/>
+<path class="arrow" d="M297 484 H390"/>
+<path class="arrow" d="M552 585 V695"/>
+<path class="arrow" d="M715 769 H775"/>
+<path class="arrow" d="M938 843 V940"/>
+<text x="393" y="636" class="small">set_tone() writes the PWM registers</text>
+<text x="53" y="955" class="body">The software counter prints</text><text x="53" y="983" class="body">about once per second.</text><text x="53" y="1011" class="small">Its schedule is separate from the tone.</text></svg>

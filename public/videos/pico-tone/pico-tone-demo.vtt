@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+Low tone. Command l requests 1000 Hz.
+
+00:06.000 --> 00:12.000
+High tone. Command h requests 2000 Hz.
+
+00:12.000 --> 00:18.050
+Muted. Command s holds the GPIO low.

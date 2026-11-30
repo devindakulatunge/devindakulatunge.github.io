@@ -942,6 +942,41 @@ ul {
   font-size: 11px;
   line-height: 1.7;
 }
+.tone-media {
+  padding-top: 16px;
+}
+.tone-media video {
+  display: block;
+  width: min(100%, 440px);
+  height: auto;
+  max-height: 680px;
+  margin-inline: auto;
+  background: #101014;
+  object-fit: contain;
+}
+.tone-media--phone video {
+  max-height: 720px;
+}
+.tone-media figcaption {
+  margin-top: 16px;
+}
+.tone-photos img {
+  max-height: 560px;
+  object-fit: contain;
+  background: #101014;
+}
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 22px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
 .project-results {
   margin: 24px 0;
   overflow-x: auto;
