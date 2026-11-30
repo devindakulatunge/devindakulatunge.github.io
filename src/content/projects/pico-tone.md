@@ -29,7 +29,7 @@ I built Pico Tone to understand the full path between a command in an app and an
 
 The build started with USB hello world and a printed counter. I then added a fixed tone, USB commands, a reusable tone function, Bluetooth advertising, and a custom writable characteristic. Each step made one more part of the system visible.
 
-The complete source is public in the [Pico Tone repository](https://github.com/devindakulatunge/devindakulatunge.github.io/tree/main/projects/pico-tone). Download the [complete source ZIP](/downloads/pico-tone-source.zip), or read its [illustrated tutorial](https://github.com/devindakulatunge/devindakulatunge.github.io/blob/main/projects/pico-tone/docs/tutorial.md) follows the C program in more detail.
+The complete source is public in the [Pico Tone project folder](https://github.com/devindakulatunge/devindakulatunge.github.io/tree/main/projects/pico-tone). Download the [complete source ZIP](/downloads/pico-tone-source.zip), or read the [illustrated tutorial](https://github.com/devindakulatunge/devindakulatunge.github.io/blob/main/projects/pico-tone/docs/tutorial.md) for a closer look at the C program.
 
 ## Hear the three output states
 
@@ -184,7 +184,7 @@ Choose a normal write with response. In text mode, send `h`, `l` or `s`. In hex 
 
 The development setup used Linux, VS Code with the Raspberry Pi Pico extension, **Pico SDK 2.3.1**, and the **Pico 2 W Arm** board configuration. The application is C; the generated build configuration also enables the SDK's C++ and assembly support.
 
-1. Clone the [source repository](https://github.com/devindakulatunge/devindakulatunge.github.io/tree/main/projects/pico-tone) and open it in VS Code.
+1. Download the source ZIP, or clone the [portfolio repository](https://github.com/devindakulatunge/devindakulatunge.github.io) and open its `projects/pico-tone` folder in VS Code.
 2. Import the project with the Pico extension, select Pico 2 W and your installed SDK, and build `ble_tone`.
 3. Hold BOOTSEL while connecting USB, then release it once the boot drive appears.
 4. Copy `build/ble_tone.uf2` to the drive. The Pico restarts into the application.
