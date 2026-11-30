@@ -1,8 +1,8 @@
-# Pip
+# Building a Bluetooth Tone Controller on the Raspberry Pi Pico 2 W
 
-Pip is a small Bluetooth tone controller. Control a piezo's pitch from a phone over Bluetooth Low Energy. A Raspberry Pi Pico 2 W receives a single character and generates the sound locally with hardware PWM. The firmware is written in C with the Raspberry Pi Pico SDK and BTstack.
+Control a piezo's pitch from a phone over Bluetooth Low Energy. A Raspberry Pi Pico 2 W receives a single character and generates the sound locally with hardware PWM. The firmware is written in C with the Raspberry Pi Pico SDK and BTstack.
 
-<img src="docs/images/assembly.webp" width="420" alt="The assembled Pip breadboard with a Pico 2 W, resistor and wired piezo disc" />
+<img src="docs/images/assembly.webp" width="420" alt="The assembled Bluetooth tone controller breadboard with a Pico 2 W, resistor and wired piezo disc" />
 
 | Command | Hex byte | Output |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Pip is a small Bluetooth tone controller. Control a piezo's pitch from a phone o
 | `h` | `68` | 2000 Hz tone |
 | `s` | `73` | Silence |
 
-The project is called **Pip**. The supplied firmware and recorded LightBlue walkthrough use the Bluetooth device name **Pico Tone**.
+The supplied firmware and recorded LightBlue walkthrough use the Bluetooth device name **Pico Tone**.
 
 The same commands work over USB serial. USB also accepts `r` to reset the printed counter. On startup, the tone is 1000 Hz and the onboard LED is on.
 

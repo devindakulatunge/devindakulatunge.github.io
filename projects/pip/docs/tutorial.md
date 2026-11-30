@@ -1,6 +1,6 @@
 # From a phone command to a vibrating piezo
 
-Pip grew from a USB hello world program into a small Bluetooth controller. This guide follows the same progression: wire an output, understand its timing, give it commands, and carry those commands over Bluetooth.
+The controller grew from a USB hello world program into a small Bluetooth controller. This guide follows the same progression: wire an output, understand its timing, give it commands, and carry those commands over Bluetooth.
 
 The complete C program is in [`ble_tone.c`](../ble_tone.c). The [README](../README.md) contains the parts list, build instructions and phone setup.
 
