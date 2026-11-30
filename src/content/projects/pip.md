@@ -1,15 +1,15 @@
 ---
-title: Pico Tone
-shortTitle: Pico Tone
-description: A phone controls a piezo's pitch over Bluetooth. Built in C on a Raspberry Pi Pico 2 W, with an illustrated guide from breadboard wiring to the PWM hardware underneath.
+title: Pip
+shortTitle: Pip
+description: A Bluetooth tone controller that lets a phone control a piezo's pitch. Built in C on a Raspberry Pi Pico 2 W, with an illustrated guide from breadboard wiring to the PWM hardware underneath.
 cardDescription: A working Bluetooth tone controller with C source, audible demonstrations, and a guide that follows each command from the phone to the piezo.
 category: Embedded systems
 status: Working breadboard prototype
 year: '2026'
-updated: '2026-11-30'
+updated: '2026-12-01'
 order: 2.5
 image: /images/pico-tone/assembly.webp
-imageAlt: Original photograph of the Pico Tone assembly, showing a Pico 2 W, a series resistor and a wired piezo disc on one breadboard.
+imageAlt: Original photograph of the Pip assembly, showing a Pico 2 W, a series resistor and a wired piezo disc on one breadboard.
 imageIsSnapshot: true
 imageWidth: 1152
 imageHeight: 1536
@@ -20,23 +20,23 @@ role: Wired the breadboard circuit and developed the C firmware, USB command int
 contribution: Connected phone commands to hardware PWM through a custom BLE characteristic and documented the complete build.
 progress: Phone and USB commands select 1000 Hz, 2000 Hz or silence. The working assembly, sound recordings, source and build instructions are included below.
 context: Personal embedded systems project
-repository: https://github.com/devindakulatunge/devindakulatunge.github.io/tree/main/projects/pico-tone
+repository: https://github.com/devindakulatunge/devindakulatunge.github.io/tree/main/projects/pip
 ---
 
 ## A byte on the phone becomes sound on the bench
 
-I built Pico Tone to understand the full path between a command in an app and an electrical signal on a microcontroller pin. A phone writes one character over Bluetooth Low Energy. The Pico records the requested frequency, configures its PWM hardware, and drives a passive piezo disc.
+I built Pip to understand the full path between a command in an app and an electrical signal on a microcontroller pin. A phone writes one character over Bluetooth Low Energy. The Pico records the requested frequency, configures its PWM hardware, and drives a passive piezo disc.
 
-The build started with USB hello world and a printed counter. I then added a fixed tone, USB commands, a reusable tone function, Bluetooth advertising, and a custom writable characteristic. Each step made one more part of the system visible.
+The build started with USB hello world and a printed counter. I then added a fixed tone, USB commands, a reusable tone function, Bluetooth advertising, and a custom writable characteristic. Each step made one more part of the system visible. Pip is named for the small sound it makes. The supplied firmware still advertises as **Pico Tone**, matching the phone recording and connection instructions.
 
-The complete source is public in the [Pico Tone project folder](https://github.com/devindakulatunge/devindakulatunge.github.io/tree/main/projects/pico-tone). Download the [complete source ZIP](/downloads/pico-tone-source.zip), or read the [illustrated tutorial](https://github.com/devindakulatunge/devindakulatunge.github.io/blob/main/projects/pico-tone/docs/tutorial.md) for a closer look at the C program.
+The complete source is public in the [Pip project folder](https://github.com/devindakulatunge/devindakulatunge.github.io/tree/main/projects/pip). Download the [complete source ZIP](/downloads/pip-source.zip), or read the [illustrated tutorial](https://github.com/devindakulatunge/devindakulatunge.github.io/blob/main/projects/pip/docs/tutorial.md) for a closer look at the C program.
 
 ## Hear the three output states
 
 Play the video with sound enabled. The three sections show the low tone, high tone and muted state. These are separately recorded clips of the same assembly, presented with a uniform playback gain increase so the quiet piezo is easier to hear.
 
 <figure class="project-evidence tone-media">
-  <video controls playsinline preload="none" width="512" height="910" poster="/images/pico-tone/assembly.webp" aria-label="Pico Tone low, high and muted output recordings with original sound">
+  <video controls playsinline preload="none" width="512" height="910" poster="/images/pico-tone/assembly.webp" aria-label="Pip low, high and muted output recordings with original sound">
     <source src="/videos/pico-tone/pico-tone-demo.mp4" type="video/mp4" />
     <track kind="captions" src="/videos/pico-tone/pico-tone-demo.vtt" srclang="en" label="Tone state" default />
     <a href="/videos/pico-tone/pico-tone-demo.mp4">Download the demonstration with sound</a>
@@ -65,7 +65,7 @@ The hardware is a **Pico 2 W with fitted headers**, one breadboard, a **20 mm pa
 A passive piezo needs a changing voltage to vibrate. GP15 supplies that repeating signal through the resistor; the other piezo lead returns to ground. The resistor limits charging and discharging current into the piezo. Its colour bands are yellow, violet, brown and gold.
 
 <figure class="project-evidence">
-  <a href="/images/pico-tone/breadboard-wiring.png" aria-label="Open the Pico Tone breadboard illustration at full size">
+  <a href="/images/pico-tone/breadboard-wiring.png" aria-label="Open the Pip breadboard illustration at full size">
     <img src="/images/pico-tone/breadboard-wiring.png" alt="Breadboard map with Pico headers in columns c and h, a resistor between b20 and b37, red piezo wire at a37 and black wire at a18." width="3200" height="3120" loading="lazy" />
   </a>
   <figcaption>Wiring illustration matching the final photographed placement. The coloured strips show which holes connect internally. The side power rails are unused.</figcaption>
@@ -184,7 +184,7 @@ Choose a normal write with response. In text mode, send `h`, `l` or `s`. In hex 
 
 The development setup used Linux, VS Code with the Raspberry Pi Pico extension, **Pico SDK 2.3.1**, and the **Pico 2 W Arm** board configuration. The application is C; the generated build configuration also enables the SDK's C++ and assembly support.
 
-1. Download the source ZIP, or clone the [portfolio repository](https://github.com/devindakulatunge/devindakulatunge.github.io) and open its `projects/pico-tone` folder in VS Code.
+1. Download the source ZIP, or clone the [portfolio repository](https://github.com/devindakulatunge/devindakulatunge.github.io) and open its `projects/pip` folder in VS Code.
 2. Import the project with the Pico extension, select Pico 2 W and your installed SDK, and build `ble_tone`.
 3. Hold BOOTSEL while connecting USB, then release it once the boot drive appears.
 4. Copy `build/ble_tone.uf2` to the drive. The Pico restarts into the application.
@@ -198,4 +198,4 @@ The USB counter prints approximately once per second, but the main loop checks c
 
 That allows tone requests to be applied on intervening iterations. The 10 millisecond sleep is the application's polling interval; it is separate from the time taken by the phone, Bluetooth connection and console output.
 
-The [source and tutorial](https://github.com/devindakulatunge/devindakulatunge.github.io/tree/main/projects/pico-tone) cover the PWM calculations, advertising data, generated service table, write callback, shared frequency setting and timer based loop. Everything is small enough to follow through a single C file.
+The [source and tutorial](https://github.com/devindakulatunge/devindakulatunge.github.io/tree/main/projects/pip) cover the PWM calculations, advertising data, generated service table, write callback, shared frequency setting and timer based loop. Everything is small enough to follow through a single C file.

@@ -139,7 +139,7 @@ ul {
 .brand-focus {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 9px;
+  gap: 4px 16px;
   margin-top: 8px;
   font-size: 11px;
   line-height: 1.5;
@@ -147,11 +147,6 @@ ul {
 }
 .brand-focus > span {
   white-space: nowrap;
-}
-.brand-focus > span:not(:first-child)::before {
-  content: '·';
-  color: var(--red);
-  margin-right: 9px;
 }
 .brand-roles {
   margin-top: 6px;
@@ -171,14 +166,6 @@ ul {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-.nav-dot {
-  color: var(--red);
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.site-header nav a:hover .nav-dot {
-  opacity: 1;
 }
 .header-github {
   display: flex;
@@ -203,13 +190,6 @@ ul {
   align-items: center;
   gap: 10px;
   color: var(--muted);
-}
-.tiny-square {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--red);
-  flex-shrink: 0;
 }
 .section-intro span {
   display: block;
@@ -269,10 +249,6 @@ ul {
   letter-spacing: -0.055em;
   margin-top: 7px;
   line-height: 1.1;
-}
-.section-heading h1 span,
-.section-heading h2 span {
-  color: var(--red);
 }
 .section-intro {
   font-size: 14px;
@@ -490,14 +466,6 @@ ul {
   font-size: 12px;
   margin-top: 26px;
 }
-.location-dot {
-  width: 6px;
-  height: 6px;
-  display: inline-block;
-  flex-shrink: 0;
-  background: var(--red);
-  border-radius: 50%;
-}
 .about-links {
   grid-area: social;
   display: flex;
@@ -608,15 +576,16 @@ ul {
 .toolbox .eyebrow {
   font-size: 9px;
 }
-.toolbox p {
+.toolbox-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  list-style: none;
+  padding: 0;
+  margin-top: 11px;
   font-size: 11px;
   line-height: 2;
   color: #d4d2d9;
-  margin-top: 11px;
-}
-.toolbox p span {
-  padding: 0 6px;
-  color: var(--red);
 }
 .contact-section {
   padding-top: 86px;
@@ -661,8 +630,8 @@ ul {
     border-color 0.2s;
 }
 .contact-arrow:hover {
-  background: var(--red);
-  color: var(--bg);
+  background: var(--surface);
+  color: var(--red);
   border-color: var(--red);
 }
 .contact-bottom {
@@ -715,8 +684,8 @@ ul {
   object-fit: contain;
   image-rendering: pixelated;
 }
-.footer-domain span {
-  color: var(--red);
+.footer-domain {
+  color: var(--white);
 }
 .site-footer > a:last-child {
   display: flex;
@@ -751,9 +720,6 @@ ul {
   letter-spacing: -0.06em;
   line-height: 1.08;
   margin-top: 19px;
-}
-.project-page-heading h1 span {
-  color: var(--red);
 }
 .project-page-description {
   color: var(--muted);
@@ -901,7 +867,7 @@ ul {
   margin: 10px 0;
 }
 .prose ul li::marker {
-  color: var(--red);
+  color: var(--muted);
 }
 .prose a {
   color: var(--white);
@@ -1284,9 +1250,6 @@ ul {
   letter-spacing: -0.06em;
   margin-top: 25px;
 }
-.not-found h1 span {
-  color: var(--red);
-}
 .not-found p:not(.eyebrow) {
   font-size: 15px;
   color: var(--muted);
@@ -1409,9 +1372,6 @@ ul {
     font-size: 10px;
     column-gap: 8px;
     margin-top: 6px;
-  }
-  .brand-focus > span:not(:first-child)::before {
-    margin-right: 8px;
   }
   .brand-roles {
     font-size: 11px;
@@ -1563,7 +1523,10 @@ ul {
   .site-footer p {
     font-size: 9px;
   }
-  .site-footer > a:last-child {
+  .footer-domain {
+  color: var(--white);
+}
+.site-footer > a:last-child {
     width: 100%;
     font-size: 9px;
   }

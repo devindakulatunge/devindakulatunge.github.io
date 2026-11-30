@@ -39,11 +39,9 @@ const next = projects[(projects.findIndex((item) => item.id === project.id) + 1)
       </p>
       <h1>
         {data.title}
-        <span>.</span>
       </h1>
       <p class="project-page-description">{data.description}</p>
       <div class="project-status">
-        <span class="tiny-square"></span>
         {data.status}
         {data.updated && (
           <time class="project-updated" datetime={data.updated}>
