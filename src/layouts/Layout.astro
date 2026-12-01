@@ -4,6 +4,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
+import Analytics from '../components/Analytics.astro';
 import { profile } from '../data/profile';
 import tinkererWave from '../assets/tinkerer-wave.webp';
 
@@ -68,7 +69,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           <a href="/#contact">
             Contact
           </a>
-          <a href={profile.resume} download aria-label="Download Devinda Kulatunge’s resume (PDF)">
+          <a
+            href={profile.resume}
+            download
+            aria-label="Download Devinda Kulatunge’s resume (PDF)"
+            data-goatcounter-click="resume-download"
+            data-goatcounter-title="Resume download link"
+            data-goatcounter-referrer={Astro.url.pathname}
+            data-goatcounter-no-session="1"
+          >
             Resume
           </a>
         </nav>
@@ -78,6 +87,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub profile, opens in a new tab"
+          data-goatcounter-click="github-click"
+          data-goatcounter-title="GitHub link"
+          data-goatcounter-referrer={Astro.url.pathname}
+          data-goatcounter-no-session="1"
         >
           <Icon name="github" size={20} />
           <span>GitHub</span>
@@ -108,9 +121,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </span>
       </a>
       <p>© {new Date().getFullYear()}</p>
-      <a href={profile.repository} target="_blank" rel="noopener noreferrer">
+      <a
+        href={profile.repository}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-goatcounter-click="github-click"
+        data-goatcounter-title="GitHub link"
+        data-goatcounter-referrer={Astro.url.pathname}
+        data-goatcounter-no-session="1"
+      >
         Website source <Icon name="external" size={15} />
       </a>
     </footer>
+    <Analytics />
   </body>
 </html>
