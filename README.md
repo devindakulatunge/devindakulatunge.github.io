@@ -100,6 +100,7 @@ The build defaults to `https://devinda.io` for canonical and social sharing URLs
 ## Analytics
 
 GoatCounter is included through the shared layout and configured in `src/data/analytics.ts`.
+The dashboard is [gatsbydev.goatcounter.com](https://gatsbydev.goatcounter.com/).
 Set `goatCounterSite` to the public site code from the dashboard, for example `your-site` for
 `https://your-site.goatcounter.com`. An empty code disables collection. No API key or password
 belongs in this file. The script is included only in production builds; GoatCounter also
