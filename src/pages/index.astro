@@ -43,10 +43,27 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           Based in {profile.location}
         </p>
         <div class="about-links">
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="text-link">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+            data-goatcounter-click="github-click"
+            data-goatcounter-title="GitHub link"
+            data-goatcounter-referrer={Astro.url.pathname}
+            data-goatcounter-no-session="1"
+          >
             Find me on GitHub <Icon name="external" size={18} />
           </a>
-          <a href={profile.resume} download class="text-link">
+          <a
+            href={profile.resume}
+            download
+            class="text-link"
+            data-goatcounter-click="resume-download"
+            data-goatcounter-title="Resume download link"
+            data-goatcounter-referrer={Astro.url.pathname}
+            data-goatcounter-no-session="1"
+          >
             Download resume (PDF) <Icon name="down" size={18} />
           </a>
         </div>
@@ -199,7 +216,15 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         <br />
         <span>something useful</span>
       </h2>
-      <a class="contact-arrow" href={`mailto:${profile.email}`} aria-label="Email Devinda">
+      <a
+        class="contact-arrow"
+        href={`mailto:${profile.email}`}
+        aria-label="Email Devinda"
+        data-goatcounter-click="email-click"
+        data-goatcounter-title="Email link"
+        data-goatcounter-referrer={Astro.url.pathname}
+        data-goatcounter-no-session="1"
+      >
         <Icon name="external" size={54} />
       </a>
     </div>
@@ -209,7 +234,14 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         <br />
         I’d like to hear about it.
       </p>
-      <a class="email-link" href={`mailto:${profile.email}`}>
+      <a
+        class="email-link"
+        href={`mailto:${profile.email}`}
+        data-goatcounter-click="email-click"
+        data-goatcounter-title="Email link"
+        data-goatcounter-referrer={Astro.url.pathname}
+        data-goatcounter-no-session="1"
+      >
         {profile.email}
         <Icon name="external" size={18} />
       </a>

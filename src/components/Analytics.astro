@@ -1,0 +1,18 @@
+---
+import { analytics } from '../data/analytics';
+
+const siteCode = analytics.goatCounterSite.trim();
+if (siteCode && !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(siteCode)) {
+  throw new Error('GoatCounter needs a site code, not a full dashboard URL.');
+}
+const enabled = import.meta.env.PROD && Boolean(siteCode);
+---
+
+{enabled && (
+  <script
+    is:inline
+    data-goatcounter={`https://${siteCode}.goatcounter.com/count`}
+    async
+    src="https://gc.zgo.at/count.js"
+  ></script>
+)}

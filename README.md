@@ -97,6 +97,33 @@ Keep videos short and compressed. Use an image as the poster so the preview rema
 
 The build defaults to `https://devinda.io` for canonical and social sharing URLs. A repository Actions variable named `SITE_URL` can override this address for another deployment.
 
+## Analytics
+
+GoatCounter is included through the shared layout and configured in `src/data/analytics.ts`.
+The dashboard is [gatsbydev.goatcounter.com](https://gatsbydev.goatcounter.com/).
+Set `goatCounterSite` to the public site code from the dashboard, for example `your-site` for
+`https://your-site.goatcounter.com`. An empty code disables collection. No API key or password
+belongs in this file. The script is included only in production builds; GoatCounter also
+excludes localhost visits by default.
+
+Page views are recorded automatically. The existing links also record these events:
+
+| Event | Action |
+| --- | --- |
+| `resume-download` | Click on either resume link. |
+| `github-click` | Click on a GitHub profile or website source link. |
+| `project-repository-click` | Click on a project's repository button. |
+| `email-click` | Click on an email link. |
+
+Each event includes the originating page path. Repeat clicks are counted as separate events.
+These are link clicks, not confirmation that a PDF was saved, a repository was read, or an
+email was sent. Direct PDF opens do not execute the website tracker. Ad blockers may prevent
+collection, while the links themselves continue to work normally.
+
+Campaign links can include `utm_campaign` and `utm_source`, for example
+`https://devinda.io/?utm_campaign=career_event&utm_source=qr`. Campaigns appear automatically
+in the GoatCounter dashboard when someone visits with a tagged link.
+
 ## Content notes
 
 The Tinkerer is the original pixel character in About me. The approved standing pose is bundled in `src/assets/tinkerer.webp`. Astro generates responsive WebP versions, and the layout places the character below the introduction on desktop and beside it on smaller screens.
