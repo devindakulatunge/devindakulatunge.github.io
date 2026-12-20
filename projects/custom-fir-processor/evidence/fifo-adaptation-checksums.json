@@ -1,0 +1,10 @@
+{
+  "fifo_stream_in_1.vhd": {
+    "original_sha256": "b09b18ee907b595f15795152a4243a32662341a382ec9eae2b87253189375062",
+    "adapted_sha256": "aa9c2fb516d5bcb339d0d443d8dfe7bc0781404f3b889ec1ae5df9fc720a8e19"
+  },
+  "fifo_stream_out_1.vhdl": {
+    "original_sha256": "f75a6025b26c5b4850b14c6766dc47a41d4feed6e2cff9d14904e51c950d384f",
+    "adapted_sha256": "3a63c9a1d2bc844998b70b7c247e09582bf5322dd4cead2a3814d19df0de85bb"
+  }
+}

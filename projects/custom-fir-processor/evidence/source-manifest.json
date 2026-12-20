@@ -90,6 +90,61 @@
       "published_path": "evidence/timing-summary.txt",
       "submission_path": "task6/quartus/output_files/fir_power.sta.summary",
       "sha256": "5d791bb2cd1818c77f6f49d8b58000e9b19ff2e67becadb94c78012b3ddfc046"
+    },
+    {
+      "published_path": "task5/tools/fix_fifo_interfaces.py",
+      "submission_path": "task5/tools/fix_fifo_interfaces.py",
+      "sha256": "bcbe636be5fed8aacd6cd7008e72de3903b11aff333333a03c86449f7972c4d8"
+    },
+    {
+      "published_path": "task2/tools/analyze_results.py",
+      "submission_path": "task2/tools/analyze_results.py",
+      "sha256": "075bcb4ac1f774390124f6c14535eb3da85a33246363c4b3993a967dfb31787e"
+    },
+    {
+      "published_path": "evidence/connection-sweep.txt",
+      "submission_path": "task2/results/sweep.log",
+      "sha256": "dbd56bcbe0d3d5cde97b41fc238b857b0d1aff53188713ffdd5dbe20acf7e5b7"
+    },
+    {
+      "published_path": "evidence/fifo-adaptation-checksums.json",
+      "submission_path": "task5/environment/vendor_fifo/HASHES.json",
+      "sha256": "1d26e81ff0d7145b6e6f626982a7a95f7ae01deb8d36b101950926575916ac64"
+    },
+    {
+      "published_path": "evidence/processor-smoke.txt",
+      "submission_path": "task5/system/vendor_smoke.log",
+      "sha256": "6d0dc7a6512472625f36eace829cb651cf3c2db6b728dd22c5b5b36a8a313cb5"
+    },
+    {
+      "published_path": "task6/tools/check_activity_model.py",
+      "submission_path": "task6/tools/check_activity_model.py",
+      "sha256": "9e11724e4d152e21c88f08e1f1b209632694303c2a7bdc4bef8d506cf65ee196"
+    },
+    {
+      "published_path": "task6/tools/model_hash.py",
+      "submission_path": "task6/tools/model_hash.py",
+      "sha256": "a2395b7a1985855e4d59013303ab91eee06ecec7691b1e0f4978b46651230937"
+    },
+    {
+      "published_path": "task6/tools/run_gate_local.py",
+      "submission_path": "task6/tools/run_gate_local.py",
+      "sha256": "588eafdf74170fb1e19827a7c8877032be81aa562861b55d0d0d7b77bbfc48ce"
+    },
+    {
+      "published_path": "task6/tools/run_power.sh",
+      "submission_path": "task6/tools/run_power.sh",
+      "sha256": "e8c5642f626de67d84d1584d90dc433c082067a9e3616f879e2f050e6a627422"
+    },
+    {
+      "published_path": "task6/tools/activity.do",
+      "submission_path": "task6/tools/activity.do",
+      "sha256": "5b45dfb31d7dff791c90c9e292172bbbca23d1c456c6ee02bfaf32a01e92d080"
+    },
+    {
+      "published_path": "task6/tools/configure_power.tcl",
+      "submission_path": "task6/tools/configure_power.tcl",
+      "sha256": "8db6920a176883c2827055ec6c6001c314d40596b62f0c82bc637c9f057fa681"
     }
   ]
 }

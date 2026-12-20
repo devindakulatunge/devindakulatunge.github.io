@@ -2,7 +2,7 @@
 
 Selected implementation and evidence from Devinda Kulatunge’s 2026 Application Specific Signal Processors project at the University of Oulu.
 
-Read the [portfolio case study](https://devinda.io/work/custom-fir-processor/) and [final report](https://devinda.io/files/ASSP_Final_Report.pdf).
+Read the [portfolio case study](https://devinda.io/work/custom-fir-processor/) for the design decisions, debugging examples, results and estimation conditions.
 
 ## Contents
 
@@ -13,6 +13,9 @@ Read the [portfolio case study](https://devinda.io/work/custom-fir-processor/) a
 | `task5/target` | Original C++ operation model and operation definition |
 | `task5/tests` | Original ModelSim testbench and 4,438 cycle vectors |
 | `task5/tools/make_rtl_vectors.py` | Original deterministic vector generator |
+| `task5/tools/fix_fifo_interfaces.py` | Original repair for scalar versus one-element-vector FIFO ports |
+| `task2/tools/analyze_results.py` | Checks the actual output stream and isolates connection changes |
+| `task6/tools` | Original activity capture, consistency checks and power workflow |
 | `evidence` | Original result summaries, simulation logs and fitting/timing summaries |
 | `plot_results.py` | Generates the portfolio charts from the recorded results |
 
@@ -26,7 +29,16 @@ The selected source files are copied unchanged from `ASSP_submission.zip`. Simul
 * ModelSim custom unit test: 4,438 cycle vectors passed.
 * PowerPlay total thermal power estimate: 155.19 mW at 25 MHz, 1.20 V core supply and fixed 85°C junction temperature on Cyclone III EP3C25F324C6.
 
-The power estimate uses a 1.8 ms activity window from an SDF-annotated post-fit simulation. That simulation checks 237 output bytes. It is distinct from the full architectural output comparison and is not a physical board measurement. The report states all estimation conditions and limits.
+The power estimate uses a 1.8 ms activity window from an SDF-annotated post-fit simulation. That simulation checks 237 output bytes. It is distinct from the full architectural output comparison and is not a physical board measurement. The case study and `evidence/power-results.json` state the estimation conditions and limits.
+
+## Debugging examples
+
+* The FIRMAC vector generator exercises simultaneous operand loads, stalls and reset during a pending operation. Its expected results come from a mathematical reference that queues operations independently of the RTL pipeline stages.
+* `task5/tools/fix_fifo_interfaces.py` adapts one-bit control ports to the generated processor interface. Original vendor file checksums are recorded in `evidence/fifo-adaptation-checksums.json`; the integrated smoke-test log is `evidence/processor-smoke.txt`.
+* `evidence/connection-sweep.txt` records rejected bulk removals, accepted individual trials and the final no-fitting-configurations message. `task2/tools/analyze_results.py` checks the exported candidate’s real output stream and confirms that other architecture properties remain unchanged.
+* `task6/tools/check_activity_model.py` checks the fitted model, timing data, memories and saved activity before reuse. `model_hash.py` permits only the explicitly documented presentation changes in the model export. A circuit change requires new activity.
+
+The integration and power scripts are included for inspection in their original directory structure. They require the original hardware generation and simulation environment described below; this selection is not a standalone full-system build.
 
 ## Running the isolated VHDL test
 

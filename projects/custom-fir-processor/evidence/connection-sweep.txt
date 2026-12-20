@@ -1,0 +1,26 @@
+app: 1 original cycles: 4382645 total connections: 50
+### Testing max worsening threshold 2% of 2%
+### Reducing register file and immediate unit connections.
+considering bus B1
+removing all connections was not within the threshold: #2 avg worsening: 13%  total connections: 46
+
+trying the connections one-by-one
+
+new config: #4 avg worsening: 0%  total connections: 49
+best config from this bus sweep: #4 avg worsening: 0%  total connections: 49
+new config: #9 avg worsening: 0%  total connections: 48
+best config from this bus sweep: #9 avg worsening: 0%  total connections: 48
+new config: #12 avg worsening: 0%  total connections: 47
+best config from this bus sweep: #12 avg worsening: 0%  total connections: 47
+considering bus B1_1
+removing all connections was not within the threshold: #3 avg worsening: 13%  total connections: 46
+
+trying the connections one-by-one
+
+new config: #13 avg worsening: 0%  total connections: 49
+best config from this bus sweep: #13 avg worsening: 0%  total connections: 49
+new config: #18 avg worsening: 0%  total connections: 48
+best config from this bus sweep: #18 avg worsening: 0%  total connections: 48
+new config: #21 avg worsening: 0%  total connections: 47
+best config from this bus sweep: #21 avg worsening: 0%  total connections: 47
+No fitting processor configurations were created.
