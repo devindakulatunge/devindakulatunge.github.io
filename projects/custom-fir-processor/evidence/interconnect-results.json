@@ -1,0 +1,46 @@
+{
+  "starting": {
+    "FILTER_CYCLES": 4381856,
+    "INPUT_COUNT": 16384,
+    "OUTPUT_COUNT": 16384,
+    "CHECKSUM": 2092657,
+    "TOTAL_CYCLES": 4382645,
+    "all_bytes_equal": true
+  },
+  "reduced": {
+    "FILTER_CYCLES": 4365516,
+    "INPUT_COUNT": 16384,
+    "OUTPUT_COUNT": 16384,
+    "CHECKSUM": 2092657,
+    "TOTAL_CYCLES": 4366305,
+    "all_bytes_equal": true
+  },
+  "selected_configuration": 12,
+  "starting_connections": 50,
+  "reduced_connections": 47,
+  "removed_connections": [
+    [
+      "RF_i1",
+      "reads-from",
+      "B1",
+      "seg1"
+    ],
+    [
+      "bool_i1",
+      "reads-from",
+      "B1",
+      "seg1"
+    ],
+    [
+      "bool_o1",
+      "writes-to",
+      "B1",
+      "seg1"
+    ]
+  ],
+  "non_connection_structure_equal": true,
+  "decoded_byte_comparison": true,
+  "connection_reduction_percent": 6.0,
+  "whole_program_cycle_worsening_percent": -0.37283421312928056,
+  "cycle_worsening_limit_percent": 2
+}

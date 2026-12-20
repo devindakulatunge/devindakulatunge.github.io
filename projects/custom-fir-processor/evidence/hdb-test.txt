@@ -1,0 +1,5 @@
+vlib /tmp/tmp_tce_6uV5xM8fB5lB9nN8cI7zD4lW8oZ7sL/work 2>&1
+vcom /media/sf_ASSP_Projects/task5/target/../rtl/firmac.vhdl 2>&1
+vcom /tmp/tmp_tce_6uV5xM8fB5lB9nN8cI7zD4lW8oZ7sL/tb_fu_1.vhdl 2>&1
+vsim -c -do "run 300ns;quit" work.testbench 2>&1
+Testbench files are stored at /tmp/tmp_tce_6uV5xM8fB5lB9nN8cI7zD4lW8oZ7sL

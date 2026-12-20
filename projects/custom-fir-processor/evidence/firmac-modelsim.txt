@@ -1,0 +1,20 @@
+Reading /home/user/altera/13.1/modelsim_ase/tcl/vsim/pref.tcl 
+
+# 10.1d
+
+# vsim -do {onerror {quit -code 1 -f}; onbreak {quit -code 1 -f}; run 50 us; quit -code 0 -f} -c work.tb_firmac 
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.std_logic_textio(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_firmac(test)
+# Loading work.fu_firmac_always_2(rtl)
+# onerror {quit -code 1 -f} 
+#  Warning: onerror command for use within macro
+#  onbreak {quit -code 1 -f} 
+#  Warning: onbreak command for use within macro
+#  run 50 us 
+# ** Note: FIRMAC_RTL_PASS vectors=4438
+#    Time: 44386 ns  Iteration: 0  Instance: /tb_firmac
+#  quit -code 0 -f 

@@ -84,3 +84,5 @@ The gain depends on the workload. The two smallest fixed-point cases took slight
 These results describe an architectural simulation with selected operation latencies. They do not establish an FPGA clock rate, silicon area, or measured power consumption. The next step would be implementing and verifying the operation hardware before drawing those conclusions.
 
 The same library and processor model are used in my [handwritten-digit recognition project](/work/digit-recognition-processor/).
+
+My separate [custom FIR processor project](/work/custom-fir-processor/) carries a multiply and accumulate instruction through VHDL implementation, verification and FPGA power estimation.

@@ -55,7 +55,7 @@ const updatedLabel = data.updated
           decoding="async"
         />
       )}
-      <span class="project-number">0{index + 1}</span>
+      <span class="project-number">{String(index + 1).padStart(2, '0')}</span>
       <span class="project-stage">{data.status}</span>
       {data.previewLabel && <span class="project-preview-label">{data.previewLabel}</span>}
       <span class="image-link-icon">

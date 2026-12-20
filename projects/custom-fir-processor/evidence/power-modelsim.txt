@@ -1,0 +1,54 @@
+Reading /home/user/altera/13.1/modelsim_ase/tcl/vsim/pref.tcl 
+
+# 10.1d
+
+# vsim -L altera_ver -L cycloneiii_ver -L lpm_ver -L altera_mf_ver -do activity.do -c -t ps +typdelays work.tb_power 
+# Loading sv_std.std
+# Loading work.tb_power
+# Loading work.fir_system
+# Loading cycloneiii_ver.cycloneiii_io_obuf
+# Loading cycloneiii_ver.cycloneiii_io_ibuf
+# Loading cycloneiii_ver.cycloneiii_clkctrl
+# Loading cycloneiii_ver.cycloneiii_mux41
+# Loading cycloneiii_ver.cycloneiii_ena_reg
+# Loading cycloneiii_ver.cycloneiii_lcell_comb
+# Loading altera_ver.dffeas
+# Loading cycloneiii_ver.cycloneiii_ram_block
+# Loading cycloneiii_ver.cycloneiii_ram_register
+# Loading cycloneiii_ver.cycloneiii_ram_pulse_generator
+# Loading cycloneiii_ver.cycloneiii_mac_mult
+# Loading cycloneiii_ver.cycloneiii_mac_data_reg
+# Loading cycloneiii_ver.cycloneiii_mac_sign_reg
+# Loading cycloneiii_ver.cycloneiii_mac_mult_internal
+# Loading cycloneiii_ver.cycloneiii_mac_out
+# SDF 10.1d Compiler 2012.11 Nov  2 2012
+# Loading instances from fir_power_6_1200mv_85c_v_slow.sdo
+# Loading altera_ver.PRIM_GDFF_LOW
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6154): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6155): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6154): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6155): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6154): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6155): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6154): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6155): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6154): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6155): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6154): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: (vsim-8607) /home/user/altera/13.1/modelsim_ase/linuxaloem/../altera/verilog/src/cycloneiii_atoms.v(6155): Non-positive replication multiplier inside concat. Replication will be ignored.
+# ** Warning: Design size of 2 instances exceeds ModelSim ALTERA recommended capacity.
+# This may because you are loading cell libraries which are not recommended with
+# the ModelSim Altera version. Expect performance to be adversely affected.
+# Loading timing data from fir_power_6_1200mv_85c_v_slow.sdo
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_power File: tb_power.sv
+# do activity.do 
+# FIR_GATE_PROGRESS bytes=1 time_ns=3120000
+# FIR_GATE_PROGRESS bytes=2 time_ns=3760000
+# FIR_GATE_PROGRESS bytes=3 time_ns=4400000
+# FIR_GATE_PROGRESS bytes=4 time_ns=5040000
+# FIR_GATE_PROGRESS bytes=64 time_ns=245320000
+# FIR_GATE_PROGRESS bytes=128 time_ns=924840000
+# FIR_GATE_PROGRESS bytes=192 time_ns=1609800000
+# FIR_GATE_PASS checked_bytes=237
+POWER_ACTIVITY_PASS start=300us end=2100us clock_period=40ns scope=tb_power/dut flat_fitted_nets

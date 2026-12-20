@@ -1,0 +1,10 @@
+# vsim -do {run 300ns;quit} -c work.testbench 
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.std_logic_arith(body)
+# Loading ieee.numeric_std(body)
+# Loading work.testbench(behav)
+# Loading work.fu_firmac_always_2(rtl)
+# run 300ns 
+# quit 

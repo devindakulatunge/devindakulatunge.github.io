@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osal version="0.1">
+  <operation>
+    <name>FIRMAC</name>
+    <description>Low 32 bits of a*b+c; exact signed FIR sums within the proved range.</description>
+    <inputs>3</inputs>
+    <outputs>1</outputs>
+    <in id="1" type="SIntWord" element-count="1" element-width="32" />
+    <in id="2" type="SIntWord" element-count="1" element-width="32" />
+    <in id="3" type="SIntWord" element-count="1" element-width="32" />
+    <out id="4" type="SIntWord" element-count="1" element-width="32" />
+  </operation>
+</osal>

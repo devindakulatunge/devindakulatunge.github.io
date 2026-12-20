@@ -1,0 +1,23 @@
+{
+  "scalar": {
+    "FILTER_CYCLES": 5394931,
+    "INPUT_COUNT": 16384,
+    "OUTPUT_COUNT": 16384,
+    "CHECKSUM": 2092657,
+    "TOTAL_CYCLES": 5395663,
+    "exact_match": true,
+    "output_values": 16384,
+    "sha256": "85fc89e32df84d9ba4b4defa8fbbdc4078b0b14559a594615469f1c5cd6dc9ed"
+  },
+  "custom": {
+    "FILTER_CYCLES": 4251136,
+    "INPUT_COUNT": 16384,
+    "OUTPUT_COUNT": 16384,
+    "CHECKSUM": 2092657,
+    "TOTAL_CYCLES": 4251868,
+    "exact_match": true,
+    "output_values": 16384,
+    "sha256": "85fc89e32df84d9ba4b4defa8fbbdc4078b0b14559a594615469f1c5cd6dc9ed"
+  },
+  "filter_speedup": 1.2690563181229677
+}

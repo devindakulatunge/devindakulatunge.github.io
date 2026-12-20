@@ -95,3 +95,5 @@ Converting weights inside every matrix call remains part of the measured cost. I
 This is a tested processor-model implementation. The chosen operation latencies and simulator cycles do not establish physical FPGA speed, area, or power consumption.
 
 Digit samples in the original project figures are derived from Alpaydin and Kaynak’s UCI dataset under CC BY 4.0.
+
+For the hardware implementation and power analysis part of the same course, see my [custom FIR processor project](/work/custom-fir-processor/).

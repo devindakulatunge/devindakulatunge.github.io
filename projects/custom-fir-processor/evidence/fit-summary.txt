@@ -1,0 +1,16 @@
+Fitter Status : Successful - Sun Nov 29 00:22:23 2026
+Quartus II 32-bit Version : 13.1.0 Build 162 10/23/2013 SJ Web Edition
+Revision Name : fir_power
+Top-level Entity Name : fir_system
+Family : Cyclone III
+Device : EP3C25F324C6
+Timing Models : Final
+Total logic elements : 2,627 / 24,624 ( 11 % )
+    Total combinational functions : 2,317 / 24,624 ( 9 % )
+    Dedicated logic registers : 1,246 / 24,624 ( 5 % )
+Total registers : 1246
+Total pins : 44 / 216 ( 20 % )
+Total virtual pins : 0
+Total memory bits : 507,904 / 608,256 ( 84 % )
+Embedded Multiplier 9-bit elements : 12 / 132 ( 9 % )
+Total PLLs : 0 / 4 ( 0 % )
