@@ -148,13 +148,13 @@ ul {
 .brand-focus > span {
   white-space: nowrap;
 }
-.brand-roles {
+.brand-primary {
   margin-top: 6px;
   color: var(--white);
   font-size: 12px;
   font-weight: 500;
 }
-.brand-roles + .brand-focus {
+.brand-primary + .brand-focus {
   margin-top: 4px;
 }
 .site-header nav {
@@ -1373,7 +1373,7 @@ ul {
     column-gap: 8px;
     margin-top: 6px;
   }
-  .brand-roles {
+  .brand-primary {
     font-size: 11px;
   }
   .site-header nav {

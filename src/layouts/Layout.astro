@@ -47,14 +47,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <a class="brand" href="/" aria-label="Devinda Kulatunge, home">
           <span class="brand-copy">
             <span class="brand-name">{profile.name}</span>
-            <span class="brand-focus brand-roles">
-              {profile.roles.map((role) => (
-                <span>{role}</span>
+            <span class="brand-focus brand-primary">
+              {profile.focus.map((focus) => (
+                <span>{focus}</span>
               ))}
             </span>
             <span class="brand-focus">
-              {profile.focus.map((focus) => (
-                <span>{focus}</span>
+              {[...profile.roles, ...profile.secondaryFocus].map((label) => (
+                <span>{label}</span>
               ))}
             </span>
           </span>
