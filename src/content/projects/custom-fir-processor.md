@@ -7,7 +7,7 @@ category: Computer architecture
 status: RTL verified · Power estimated
 year: '2026'
 updated: '2026-12-20'
-order: 2.75
+order: 0
 image: /images/assp/fir-cycle-comparison.svg
 imageIsSnapshot: true
 imageWidth: 1600
