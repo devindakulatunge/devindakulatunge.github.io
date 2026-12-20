@@ -79,6 +79,7 @@ Optional frontmatter fields:
 - `imageWidth` and `imageHeight`: original pixel dimensions for snapshot images.
 - `repository`: a real repository URL, shown as a link on the project page.
 - `video`: an MP4 or WebM path, used as a muted, looping gallery preview with the image as its poster.
+- `videoCaptions`: an optional WebVTT caption file for the project page demonstration.
 
 Keep videos short and compressed. Use an image as the poster so the preview remains useful before the video loads.
 
@@ -138,7 +139,11 @@ The About section uses locally bundled organisation logos from their official so
 
 These marks identify the organisations in the education and employment history. They remain the property of their respective owners.
 
-The project writeups describe ongoing work and coursework. The robotics project includes an actual prototype screenshot and a recorded demonstration from the November updates. The other SVG project illustrations are architecture concepts, not photographs or measured waveform captures.
+The project writeups describe ongoing work and coursework. The robotics case study uses the 18 December 2026 v0.10.2 walkthrough for its current results, screenshots and video excerpts. Earlier debugging examples are identified separately. The other SVG project illustrations are architecture concepts, not photographs or measured waveform captures.
+
+Robotics media comes from `Walkthrough_18_December.zip`: original front/rear PNG camera views from the presentation, JPEG copies of its forest/contact/soil screenshots, and 66 seconds of viewport excerpts from the supplied silent recording. The excerpts crop out the desktop and terminal, preserve the selected intervals' timing and add a separate WebVTT caption track. Source intervals in seconds are 164–179, 184–194, 204–214, 276–284, 344–354, 358–366 and 369–374. The homepage uses a smaller 12 second forest preview. The full archive, presentation and PDFs are not published. The survey terrain attribution appears on the project page.
+
+The page distinguishes the 7 December MVP test record from the 18 December demonstration. The step 200 comparison establishes equality between sensor exports and recorded payloads, not universal rendering determinism. The C++ core, physics, environment, visualization, Python API and CLI responsibilities remain separate from the wider group's contributions.
 
 The initial profile uses the supplied university email. Update `src/data/profile.ts` if you prefer another public contact address. There is no inactive résumé button; add a link once you have supplied the PDF you want to share.
 

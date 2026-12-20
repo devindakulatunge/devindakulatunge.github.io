@@ -37,9 +37,7 @@ const next = projects[(projects.findIndex((item) => item.id === project.id) + 1)
       <p class="eyebrow">
         {data.category} / {data.year}
       </p>
-      <h1>
-        {data.title}
-      </h1>
+      <h1>{data.title}</h1>
       <p class="project-page-description">{data.description}</p>
       <div class="project-status">
         {data.status}
@@ -72,6 +70,9 @@ const next = projects[(projects.findIndex((item) => item.id === project.id) + 1)
           aria-label={`${data.title}: silent prototype demonstration`}
         >
           <source src={data.demoVideo} type="video/mp4" />
+          {data.videoCaptions && (
+            <track kind="captions" src={data.videoCaptions} srclang="en" label="English" default />
+          )}
           <a href={data.demoVideo}>Download the prototype demonstration</a>
         </video>
       ) : data.imageIsSnapshot ? (
