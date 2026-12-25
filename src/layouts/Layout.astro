@@ -13,7 +13,7 @@ interface Props {
   description?: string;
 }
 const {
-  title = `${profile.name} | ${profile.roles.join(' & ')}`,
+  title = `${profile.name} | ${profile.focus.join(' & ')}`,
   description = profile.description,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);

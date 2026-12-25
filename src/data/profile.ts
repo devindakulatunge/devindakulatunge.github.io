@@ -10,5 +10,5 @@ export const profile = {
   focus: ['SoC Power Analysis', 'EDA'],
   secondaryFocus: ['Robotics'],
   description:
-    'Devinda Kulatunge’s engineering portfolio. Software architect and systems engineer working across robotics, EDA, and SoC power analysis.',
+    'Former Synopsys engineer with nearly four years in PrimePower signoff validation. Explore my work in SoC power analysis, EDA and embedded systems.',
 };
