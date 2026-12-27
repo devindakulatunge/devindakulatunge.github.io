@@ -260,9 +260,8 @@ ul {
   height: auto;
 }
 .career-logo-oulu img {
-  height: 38px;
-  width: auto;
-  filter: grayscale(1) brightness(0) invert(1);
+  width: 168px;
+  height: auto;
 }
 .career-logo-nottingham img {
   height: 44px;
@@ -278,29 +277,54 @@ ul {
 }
 @media (max-width: 540px) {
   .career-signal {
-    gap: 20px;
+    gap: 12px;
     min-height: 76px;
     padding-top: 6px;
   }
+  .career-logo {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .career-logo img {
+    max-width: 100%;
+  }
   .career-logo-synopsys img {
-    width: 140px;
+    width: 116px;
   }
   .career-logo-oulu img {
-    height: 36px;
+    width: 124px;
   }
   .career-logo-nottingham img {
-    height: 38px;
+    width: 88px;
+    height: auto;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 374px) {
   .career-signal {
-    gap: 14px;
+    gap: 10px;
   }
   .career-logo-synopsys img {
-    width: 128px;
+    width: 104px;
+  }
+  .career-logo-oulu img {
+    width: 114px;
   }
   .career-logo-nottingham img {
-    height: 32px;
+    width: 77px;
+  }
+}
+@media (max-width: 340px) {
+  .career-signal {
+    gap: 8px;
+  }
+  .career-logo-synopsys img {
+    width: 94px;
+  }
+  .career-logo-oulu img {
+    width: 101px;
+  }
+  .career-logo-nottingham img {
+    width: 68px;
   }
 }
 .work-section {
