@@ -11,6 +11,52 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 
 <Layout>
+  <div
+    class="career-signal container"
+    role="group"
+    aria-label="Professional and academic background"
+  >
+    <a
+      class="career-logo career-logo-synopsys"
+      href="#synopsys-experience"
+      aria-label="Previous engineering experience at Synopsys"
+    >
+      <img
+        src="/images/logos/synopsys.svg"
+        alt="Synopsys"
+        width="374"
+        height="151"
+        decoding="async"
+      />
+    </a>
+    <a
+      class="career-logo career-logo-oulu"
+      href="#oulu-experience"
+      aria-label="Master's studies at the University of Oulu"
+    >
+      <img
+        src="/images/logos/oulu.svg"
+        alt="University of Oulu"
+        width="105"
+        height="149"
+        decoding="async"
+      />
+    </a>
+    <a
+      class="career-logo career-logo-nottingham"
+      href="#nottingham-experience"
+      aria-label="Bachelor's studies at the University of Nottingham"
+    >
+      <img
+        src="/images/logos/nottingham.svg"
+        alt="University of Nottingham"
+        width="197"
+        height="72"
+        decoding="async"
+      />
+    </a>
+  </div>
+
   <section class="work-section container" id="work" aria-labelledby="work-title">
     <div class="section-heading">
       <div>
@@ -92,7 +138,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           embedded sensing.
         </p>
         <div class="experience-list">
-          <div class="experience-row">
+          <div class="experience-row" id="oulu-experience">
             <div class="experience-logo" aria-hidden="true">
               <img
                 src="/images/logos/oulu.svg"
@@ -112,7 +158,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
               </p>
             </div>
           </div>
-          <div class="experience-row experience-row--with-media">
+          <div class="experience-row experience-row--with-media" id="synopsys-experience">
             <div class="experience-logo" aria-hidden="true">
               <img
                 src="/images/logos/synopsys.svg"
@@ -161,7 +207,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
               </figcaption>
             </figure>
           </div>
-          <div class="experience-row">
+          <div class="experience-row" id="nottingham-experience">
             <div class="experience-logo" aria-hidden="true">
               <img
                 src="/images/logos/nottingham.svg"
